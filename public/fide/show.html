@@ -112,7 +112,7 @@ body{font-family:Outfit,system-ui,sans-serif;color:var(--ink);-webkit-font-smoot
 .wdl3 div{border-radius:14px;padding:16px 0;text-align:center;font:800 40px/1 Sora;font-variant-numeric:tabular-nums}
 .wdl3 .w{background:var(--wc-w);color:#0a1626}.wdl3 .d{background:var(--wc-d);color:#0a1626}.wdl3 .l{background:var(--wc-l);color:#e9eef5;box-shadow:inset 0 0 0 1px rgba(255,255,255,.15)}
 .mvl{display:flex;flex-direction:column;gap:6px;flex:1;justify-content:flex-end}
-.mvl div{display:flex;align-items:center;gap:12px;font:700 24px/1 Sora;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.03)}
+.mvl>div:not(.mv){display:flex;align-items:center;gap:12px;font:700 24px/1 Sora;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.03)}
 .mvl div .no{color:var(--dim);font-size:18px;width:44px}
 .mvl div .dl{margin-left:auto;font-size:18px;color:var(--mute);font-variant-numeric:tabular-nums}
 
@@ -295,6 +295,31 @@ body{font-family:Outfit,system-ui,sans-serif;color:var(--ink);-webkit-font-smoot
 .nbar .wp.off{display:none}
 .nbar.lead .wp{box-shadow:0 0 0 2px #e7c873,0 0 20px rgba(231,200,115,.45)}
 .nbar.lead .wp.b{box-shadow:inset 0 0 0 1px rgba(255,255,255,.2),0 0 0 2px #e7c873,0 0 20px rgba(231,200,115,.45)}
+/* momentum panel, beginner friendly */
+#lpMom .panel{gap:14px}
+#lpMom .mhdr{display:flex;align-items:center;gap:10px;font:800 19px/1 Sora,sans-serif;letter-spacing:.04em}
+#lpMom .mhdr .who{display:flex;align-items:center;gap:9px}
+#lpMom .chartwrap{position:relative}
+#lpMom .zone{position:absolute;left:12px;font:700 12px/1 Outfit,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:rgba(214,226,240,.55);pointer-events:none}
+#lpMom .zone.up{top:12px}#lpMom .zone.dn{bottom:12px}
+#lpMom .zone.mid{right:12px;left:auto;top:50%;transform:translateY(-120%);color:rgba(231,200,115,.75)}
+#lpMom .verdict{font:800 30px/1.1 Sora,sans-serif;letter-spacing:.01em;text-align:center;margin-top:6px}
+#lpMom .verdict.w{color:#f2efe8}#lpMom .verdict.b{color:#c9d6e5}#lpMom .verdict.eq{color:#e7c873}
+#lpMom .mfig .wp{position:relative;display:inline-flex;align-items:baseline;gap:2px;padding:8px 15px 10px;border-radius:10px;overflow:hidden;font:800 26px/1 Sora,sans-serif;font-variant-numeric:tabular-nums}
+#lpMom .mfig .wp.w{background:#f2efe8;color:#0b1f33}
+#lpMom .mfig .wp.b{background:#0d0f12;color:#f2efe8;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+#lpMom .mfig .wp small{font-size:.5em;font-weight:700;opacity:.55}
+#lpMom .mfig .lb{font:700 12px/1 Outfit,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8ea3bb;margin-top:8px;text-align:center}
+#lpMom .mvl{margin-top:auto;display:flex;flex-direction:column;gap:8px}
+#lpMom .mv{display:grid;grid-template-columns:14px 1fr auto;align-items:center;gap:12px;padding:10px 14px;border-radius:10px;background:rgba(255,255,255,.04)}
+#lpMom .mv>div{min-width:0}
+#lpMom .mv .say{font:700 19px/1.15 Outfit,sans-serif;color:#eef2f7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#lpMom .mv .san{font:600 13px/1 Sora,sans-serif;color:#6f86a1;margin-top:4px}
+#lpMom .mv .q{font:800 12px/1 Outfit,sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:6px 9px;border-radius:6px}
+#lpMom .q.good{background:rgba(47,181,106,.18);color:#5fd08a}
+#lpMom .q.inacc{background:rgba(245,165,36,.14);color:#f5b544}
+#lpMom .q.mist{background:rgba(245,120,36,.2);color:#ff9a4d}
+#lpMom .q.blun{background:rgba(255,90,95,.22);color:#ff6b70}
 </style>
 </head>
 <body>
@@ -308,9 +333,11 @@ body{font-family:Outfit,system-ui,sans-serif;color:var(--ink);-webkit-font-smoot
         <div class="panel spcard"><div class="stats"><div class="stat"><b id="spRt">0</b><small>RATING</small></div><div class="stat"><b id="spPf" style="color:var(--gold2)">0</b><small>PERF</small></div></div>
           <div class="form" id="spForm"></div><svg id="spSpark" viewBox="0 0 328 120" style="width:328px;height:120px"></svg></div></div>
       <div class="view" id="lpMom"><div class="panel">
-          <div class="mhdr"><span class="sq w"></span><span style="margin-left:auto"></span><span class="sq b"></span></div>
-          <svg id="mini" viewBox="0 0 332 300" style="width:332px;height:300px;overflow:visible"></svg>
-          <div class="mfig" id="mfig" style="display:flex;justify-content:space-between;align-items:center;padding:4px 4px"></div>
+          <div class="mhdr"><span class="who"><span class="sq w"></span>CARLSEN</span><span style="margin-left:auto"></span><span class="who">NAKAMURA<span class="sq b"></span></span></div>
+          <div class="chartwrap"><svg id="mini" viewBox="0 0 332 300" style="width:332px;height:300px;overflow:visible"></svg>
+            <span class="zone up">Carlsen better</span><span class="zone mid">Equal</span><span class="zone dn">Nakamura better</span></div>
+          <div class="verdict" id="mverd"></div>
+          <div class="mfig" id="mfig" style="display:flex;justify-content:space-between;align-items:flex-start;padding:0 4px"></div>
           <div class="mvl" id="mvl"></div></div></div>
     </div>
 
@@ -609,9 +636,35 @@ function chartSVG(id,upto,MW,MH,big){
 function revealChart(svg,MW,ms){const rr=svg.querySelector('.rev'),mks=[...svg.querySelectorAll('.mk')],cur=svg.querySelector('.cur');
   return tween(ms,p=>{const x=p*(MW+40);rr&&rr.setAttribute('width',x);mks.forEach(m=>{if(+m.dataset.x<=x-20&&m.getAttribute('opacity')==='0')m.setAttribute('opacity','1');});},t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2)
     .then(()=>{cur&&cur.setAttribute('opacity','1');});}
+const PIECE={K:'King',Q:'Queen',R:'Rook',B:'Bishop',N:'Knight'};
+function sayMove(san){
+  if(!san)return '';
+  if(/^O-O-O/.test(san))return 'Castles long';
+  if(/^O-O/.test(san))return 'Castles';
+  const m=san.replace(/[+#!?]/g,'').match(/^([KQRBN])?([a-h]?[1-8]?)(x)?([a-h][1-8])(=([QRBN]))?$/);
+  if(!m)return san;
+  const who=m[1]?PIECE[m[1]]:'Pawn';
+  let t=who+(m[3]?' takes ':' to ')+m[4];
+  if(m[6])t+=', becomes '+PIECE[m[6]].toLowerCase();
+  if(/#/.test(san))t+=' — checkmate';else if(/\+/.test(san))t+=', check';
+  return t;
+}
+function quality(drop){return drop>=20?['blun','Blunder']:drop>=10?['mist','Mistake']:drop>=5?['inacc','Inaccuracy']:['good','Good'];}
 function showMini(){const svg=$('#mini');svg.innerHTML=chartSVG('mi',FP,332,300,false);revealChart(svg,332,2400);
-  const v=featDone?[100,0,0]:wc(EV[FP]);$('#mfig').innerHTML=figH('w',v[0],v[0]>v[2]+10)+figH('b',v[2],v[2]>v[0]+10);
-  const rows=[];for(let i=Math.max(1,FP-3);i<=FP;i++){const a=wc(EV[i-1])[0],b=wc(EV[i])[0];rows.push(`<div><span class="no">${i%2?Math.ceil(i/2)+'.':''}</span><span class="${i%2?'dotw':'dotb'}" style="width:11px;height:11px"></span>${SAN[i]}<span class="dl">${a} → ${b}</span></div>`);}
+  const v=featDone?[100,0,0]:wc(EV[FP]);
+  const chip=(c,p,lbl)=>`<div><span class="wp ${c}">${p}<small>%</small></span><div class="lb">${lbl}</div></div>`;
+  $('#mfig').innerHTML=chip('w',v[0],'Carlsen wins')+chip('b',v[2],'Nakamura wins');
+  const vd=$('#mverd');const gap=v[0]-v[2];
+  if(featDone){vd.textContent='Carlsen won';vd.className='verdict w';}
+  else if(gap>=40){vd.textContent='Carlsen is winning';vd.className='verdict w';}
+  else if(gap>=15){vd.textContent='Carlsen is better';vd.className='verdict w';}
+  else if(gap<=-40){vd.textContent='Nakamura is winning';vd.className='verdict b';}
+  else if(gap<=-15){vd.textContent='Nakamura is better';vd.className='verdict b';}
+  else{vd.textContent='Equal game';vd.className='verdict eq';}
+  const rows=[];for(let i=Math.max(1,FP-2);i<=FP;i++){
+    const white=i%2===1,a=wc(EV[i-1]),b=wc(EV[i]);
+    const drop=white?a[0]-b[0]:a[2]-b[2];const [qc,ql]=quality(drop);
+    rows.push(`<div class="mv"><span class="${white?'dotw':'dotb'}" style="width:12px;height:12px"></span><div><div class="say">${sayMove(SAN[i])}</div><div class="san">${white?'Carlsen':'Nakamura'} · ${SAN[i]}</div></div><span class="q ${qc}">${ql}</span></div>`);}
   $('#mvl').innerHTML=rows.join('');}
 
 /* ---------- fans vs engine ---------- */
