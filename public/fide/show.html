@@ -285,6 +285,16 @@ body{font-family:Outfit,system-ui,sans-serif;color:var(--ink);-webkit-font-smoot
 .rrow .nm{width:340px;font:700 34px/1 Sora;white-space:nowrap;display:flex;align-items:center;gap:14px}
 .rrow .track{flex:1;height:64px;position:relative}
 .rrow .track i{position:absolute;left:0;top:0;bottom:0;border-radius:12px;width:0;transition:width .75s cubic-bezier(.22,1,.36,1);display:flex;align-items:center;justify-content:flex-end;padding-right:18px;font:800 32px/1 Sora;font-style:normal;color:#0a1626;font-variant-numeric:tabular-nums;min-width:90px}
+/* win chip: the player's win chance as a capsule in their colour, share as a fill line; leader glows gold */
+.nbar .wp{margin-left:auto;position:relative;display:inline-flex;align-items:baseline;gap:2px;padding:8px 15px 10px;border-radius:10px;overflow:hidden;
+ font:800 28px/1 Sora,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.01em;transition:box-shadow .5s}
+.nbar .wp.w{background:#f2efe8;color:#0b1f33}
+.nbar .wp.b{background:#0d0f12;color:#f2efe8;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+.nbar .wp small{font-size:.5em;font-weight:700;opacity:.55;margin-left:1px}
+.nbar .wp i{position:absolute;left:0;bottom:0;height:3px;width:0;background:currentColor;opacity:.4;transition:width 1s cubic-bezier(.4,0,.2,1)}
+.nbar .wp.off{display:none}
+.nbar.lead .wp{box-shadow:0 0 0 2px #e7c873,0 0 20px rgba(231,200,115,.45)}
+.nbar.lead .wp.b{box-shadow:inset 0 0 0 1px rgba(255,255,255,.2),0 0 0 2px #e7c873,0 0 20px rgba(231,200,115,.45)}
 </style>
 </head>
 <body>
@@ -304,10 +314,10 @@ body{font-family:Outfit,system-ui,sans-serif;color:var(--ink);-webkit-font-smoot
           <div class="mvl" id="mvl"></div></div></div>
     </div>
 
-    <div class="nbar top" id="nbTop"><span class="sq b"></span><span class="nm">NAKAMURA</span><span class="fd">USA</span><span class="el">2766</span><span class="sc" id="scB"></span><span class="wp" id="wpB"></span><div class="pill off" id="pillB"><span class="tag"></span><span class="msg"></span></div></div>
+    <div class="nbar top" id="nbTop"><span class="sq b"></span><span class="nm">NAKAMURA</span><span class="fd">USA</span><span class="el">2766</span><span class="sc" id="scB"></span><span class="wp b" id="wpB"></span><div class="pill off" id="pillB"><span class="tag"></span><span class="msg"></span></div></div>
     <div class="vwc" id="vwc"><i class="l"></i><i class="d"></i><i class="w"></i></div>
     <div class="boardbox" id="bMain"></div>
-    <div class="nbar bot" id="nbBot"><span class="sq w"></span><span class="nm">CARLSEN</span><span class="fd">NOR</span><span class="el">2838</span><span class="sc" id="scW"></span><span class="wp" id="wpW"></span><div class="pill off" id="pillW"><span class="tag"></span><span class="msg"></span></div></div>
+    <div class="nbar bot" id="nbBot"><span class="sq w"></span><span class="nm">CARLSEN</span><span class="fd">NOR</span><span class="el">2838</span><span class="sc" id="scW"></span><span class="wp w" id="wpW"></span><div class="pill off" id="pillW"><span class="tag"></span><span class="msg"></span></div></div>
 
     <div class="rot" id="rp">
       <div class="view" id="rpStand"><div class="panel"><div class="ph">Standings</div><div class="strows" id="strows"></div></div></div>
@@ -428,6 +438,13 @@ function tween(ms,fn,ease){return new Promise(res=>{const t0=performance.now();c
 function wc(e){const x=Math.max(-10,Math.min(10,e));const w=1/(1+Math.exp(-(0.98*x-1.02)));const l=1/(1+Math.exp(-(-0.98*x-1.02)));
   const W=Math.round(w*100),L=Math.round(l*100);return [W,100-W-L,L];}
 function setWCv(el,v){if(!el)return;['w','d','l'].forEach((c,k)=>{const s=el.querySelector('i.'+c);if(!s)return;s.style.flexBasis=v[k]+'%';s.textContent='';});}
+function setChip(el,p){
+  if(!el)return;
+  if(p===null||p===undefined){el.classList.add('off');return;}
+  el.classList.remove('off');
+  if(!el.querySelector('b')){el.innerHTML='<b></b><small>%</small><i></i>';}
+  el.querySelector('b').textContent=p;el.querySelector('i').style.width=p+'%';
+}
 const figH=(c,p,lead)=>`<span class="fig${lead?' lead':''}"><span class="sq ${c}"></span><span>${p}<small>%</small></span></span>`;
 const setWC=(el,e,mt)=>setWCv(el,wc(e),mt);
 
@@ -532,7 +549,7 @@ function drawNames(){
       if(changed)safe(()=>pill.animate([{opacity:0,transform:'translateX(12px)'},{opacity:1,transform:'none'}],{duration:450,easing:EASE}));}
     pill.classList.toggle('off',!on);});
   $('#scW').textContent=featDone?'1':'';$('#scW').className='sc'+(featDone?' won':'');$('#scB').textContent=featDone?'0':'';
-  const v=wc(EV[FP]);$('#wpW').innerHTML=featDone?'':v[0]+'<small>%</small>';$('#wpB').innerHTML=featDone?'':v[2]+'<small>%</small>';
+  const v=wc(EV[FP]);setChip($('#wpW'),featDone?null:v[0]);setChip($('#wpB'),featDone?null:v[2]);
   $('#nbBot').classList.toggle('lead',!featDone&&v[0]>v[2]+10);$('#nbTop').classList.toggle('lead',!featDone&&v[2]>v[0]+10);}
 function featStory(){if(featDone)return;const t=tagAt(FP);
   if(t&&t!==lastFT&&t!=='SHARP'&&!(t==='WINNING'&&winAnnounced)){const side=storySide(FP,t);const nm=side==='w'?'CARLSEN':'NAKAMURA';
