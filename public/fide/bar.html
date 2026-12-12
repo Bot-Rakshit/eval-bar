@@ -49,7 +49,7 @@
   .seg.hide span { opacity:0; }
 
   .ins { position:relative; display:flex; align-items:center; gap:12px; min-width:0; height:28px; transition:opacity .18s ease, transform .18s ease; }
-  .ins.chg { opacity:0; transform:translateY(6px); }
+  .ins.chg, .ins.quiet { opacity:0; transform:translateY(6px); }
   .tag { flex:none; font-size:12px; font-weight:700; letter-spacing:.14em; padding:7px 10px 6px; border-radius:5px; line-height:1; white-space:nowrap; }
   .txt { font-size:16px; font-weight:500; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:rgba(255,255,255,.88); }
   .tag[data-tone=red]    { background:#e5484d; color:#fff; }
@@ -200,7 +200,9 @@
     g.el.style.setProperty('--accent', ACCENT[tone]);
     if (key === g.shownKey) return;
     g.shownKey = key;
-    const apply = () => { const t = g.insEl.querySelector('.tag'); t.textContent = it.tag; t.dataset.tone = tone; g.insEl.querySelector('.txt').textContent = it.text; };
+    // Only a story gets a tag: a calm game (EQUAL, a mild EDGE) shows just its bar
+    const quiet = it.tag === 'EQUAL' || it.tag === 'EDGE';
+    const apply = () => { const t = g.insEl.querySelector('.tag'); t.textContent = it.tag; t.dataset.tone = tone; g.insEl.querySelector('.txt').textContent = it.text; g.insEl.classList.toggle('quiet', quiet); };
     if (immediate) { apply(); return; }
     g.insEl.classList.add('chg');
     setTimeout(() => { apply(); g.insEl.classList.remove('chg'); }, 190);
