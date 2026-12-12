@@ -243,6 +243,31 @@ html,body{background:#0f0f10;color:#f1f1f1;font-family:Outfit,system-ui,sans-ser
 @keyframes drain{from{transform:scaleX(1)}to{transform:scaleX(0)}}
 .round{transition:opacity .3s,filter .3s}
 .bar.taken .round{opacity:0;filter:blur(4px)}
+/* ===== design pass ===== */
+#stage{background:radial-gradient(1100px 760px at 44% 46%,#123257 0%,#0b1f33 52%,#050f1c 100%)}
+#stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(150% 130% at 50% 40%,transparent 68%,rgba(0,0,0,.26) 100%)}
+/* cameras: framed, the side to move glows */
+.cam{border-radius:16px;box-shadow:0 20px 44px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.07);transition:box-shadow .6s}
+.cam::after{content:"";position:absolute;inset:0;border-radius:16px;pointer-events:none;background:radial-gradient(120% 100% at 50% 40%,transparent 50%,rgba(0,0,0,.5) 100%)}
+.cam.active{box-shadow:0 20px 44px rgba(0,0,0,.45),inset 0 0 0 2px #c9a24d,0 0 34px rgba(201,162,77,.25)}
+.cam .edge{opacity:0;transition:opacity .6s}.cam.active .edge{opacity:1}
+/* name bars as real bars; the side to move is lit */
+.nbar{height:46px;padding:0 16px 0 0;border-radius:10px;background:rgba(255,255,255,.045);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);overflow:hidden;transition:background .5s,box-shadow .5s}
+.nbar .chip{width:8px;height:100%;border-radius:0;margin-right:6px}
+.nbar.top{top:54px}.nbar.bot{top:872px}
+.nbar.active{background:linear-gradient(90deg,rgba(201,162,77,.20),rgba(201,162,77,.04) 60%);box-shadow:inset 0 0 0 1px rgba(201,162,77,.45)}
+.nbar .tm{width:9px;height:9px;border-radius:50%;background:#c9a24d;opacity:0;transition:opacity .4s;box-shadow:0 0 12px #c9a24d}
+.nbar.active .tm{opacity:1;animation:pp 1.6s ease-in-out infinite}
+/* win strip: wider, glowing */
+.vwc{left:444px;width:34px;border-radius:9px;box-shadow:0 0 0 1px rgba(255,255,255,.18),0 0 26px rgba(120,160,210,.16),0 18px 40px rgba(0,0,0,.4)}
+.vwc .seg{font-size:14px}
+/* standings: medals and the featured pair */
+.row.r1 .rk{color:#e7c873}.row.r2 .rk{color:#c9d2dc}.row.r3 .rk{color:#d49a6a}
+.row.feat{background:linear-gradient(90deg,rgba(201,162,77,.08),transparent 70%)}
+/* bottom bar: hairline, live dots */
+.bar{border-top:0;box-shadow:0 -30px 60px rgba(0,0,0,.35)}
+.bar::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,#e7c873 20%,#e7c873 80%,transparent);opacity:.8}
+.tile .tb .lv{width:8px;height:8px;box-shadow:0 0 10px #c9a24d}
 </style>
 </head>
 <body>
@@ -266,9 +291,9 @@ html,body{background:#0f0f10;color:#f1f1f1;font-family:Outfit,system-ui,sans-ser
      <div class="edge"></div><span class="ct w"></span>
     </div>
     <div class="boardwrap"><div id="board"></div></div>
-    <div class="nbar top" id="nbTop"><span class="chip b"></span><span class="nm">NAKAMURA</span><span class="fd">USA</span><span class="el">2804</span></div>
+    <div class="nbar top" id="nbTop"><span class="chip b"></span><span class="nm">NAKAMURA</span><span class="fd">USA</span><span class="el">2804</span><i class="tm"></i></div>
     <div class="vwc" id="segs"><div class="seg b" id="sb"><span></span></div><div class="seg d" id="sd"><span></span></div><div class="seg w" id="sw"><span></span></div><div class="flash" id="flash"></div></div>
-    <div class="nbar bot" id="nbBot"><span class="chip w"></span><span class="nm">CARLSEN</span><span class="fd">NOR</span><span class="el">2831</span><div class="pill off" id="intel"><div class="tag" id="tag"></div><div class="msg" id="msg"></div></div></div>
+    <div class="nbar bot" id="nbBot"><span class="chip w"></span><span class="nm">CARLSEN</span><span class="fd">NOR</span><span class="el">2831</span><i class="tm"></i><div class="pill off" id="intel"><div class="tag" id="tag"></div><div class="msg" id="msg"></div></div></div>
     <div class="stand">
      <div class="st-h"><div class="t">Standings</div></div><div class="shim" id="shim"></div>
      <div class="rows" id="rows"></div>
@@ -396,7 +421,15 @@ function showInsight(r){
 // --- game loop
 const START=52;
 let ply=START;
+function setTurn(n){
+  const whiteToMove=n%2===0;
+  document.getElementById('nbBot').classList.toggle('active',whiteToMove);
+  document.getElementById('nbTop').classList.toggle('active',!whiteToMove);
+  document.querySelector('.cam.bot').classList.toggle('active',whiteToMove);
+  document.querySelector('.cam.top').classList.toggle('active',!whiteToMove);
+}
 function step(){
+  setTurn(ply);
   drawFen(FENS[ply],MOVES[ply]);setBar(wdl(EVALS[ply]));showInsight(insight(ply));
   ply++;
   if(ply>=FENS.length){ply=START;award('Carlsen',1);layout();featDone='1–0';renderRound();setTimeout(()=>{resetStandings();step();},7000);}else setTimeout(step,2500);
@@ -426,7 +459,7 @@ function layout(quiet){
     p.el.querySelector('.rk').textContent=i+1;
     if(quiet){p.shown=p.pts;p.el.querySelector('.pt').textContent=p.pts.toFixed(1);}
     else if(was.get(p)!==i)mark(p,i<was.get(p)?'climb':'drop');
-    p.el.classList.toggle('top3',i<3);p.el.classList.toggle('alt',i%2===1);});
+    p.el.classList.toggle('top3',i<3);p.el.classList.toggle('r1',i===0);p.el.classList.toggle('r2',i===1);p.el.classList.toggle('r3',i===2);p.el.classList.toggle('alt',i%2===1);});
 }
 layout(true);
 function countUp(p){
