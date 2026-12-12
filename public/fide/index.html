@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Broadcast</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --ink: #0b1f33; --line: #e3e7ec; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #fff; color: var(--ink); font-family: "Outfit", system-ui, sans-serif; }
+  main { min-height: 100%; display: grid; place-items: center; padding: 32px 16px; }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 300px)); gap: 20px; width: 100%; max-width: 960px; }
+  @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+  a { display: flex; flex-direction: column; justify-content: flex-end; height: 220px; padding: 22px; border: 1px solid var(--line); border-radius: 18px; color: inherit; text-decoration: none; background: #fff; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+  a:hover { transform: translateY(-3px); border-color: var(--ink); box-shadow: 0 14px 36px rgba(11, 31, 51, .1); }
+  .art { flex: 1; display: flex; align-items: center; }
+  .wcb { display: flex; width: 100%; height: 22px; border-radius: 6px; overflow: hidden; border: 1px solid var(--ink); }
+  .wcb i:nth-child(1) { flex: 52; background: #fff; }
+  .wcb i:nth-child(2) { flex: 28; background: #9aa3ad; }
+  .wcb i:nth-child(3) { flex: 20; background: #0b0f14; }
+  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
+  .cards i { height: 44px; border-radius: 8px; border: 1px solid var(--line); background: linear-gradient(#fff, #f4f6f8); }
+  .screen { width: 100%; aspect-ratio: 16 / 9; border-radius: 8px; background: #0b1f33; position: relative; overflow: hidden; }
+  .screen::before { content: ""; position: absolute; left: 10%; top: 12%; width: 34%; aspect-ratio: 1; background: repeating-conic-gradient(#c9b48a 0 25%, #7a6a4f 0 50%) 0 0 / 25% 25%; border-radius: 3px; }
+  .screen::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 18%; background: #fff; opacity: .92; }
+  h2 { margin: 16px 0 0; font-size: 22px; font-weight: 800; letter-spacing: .01em; }
+</style>
+</head>
+<body>
+<main>
+  <div class="grid">
+    <a href="bar.html"><div class="art"><div class="wcb"><i></i><i></i><i></i></div></div><h2>Win Chances</h2></a>
+    <a href="widgets.html"><div class="art"><div class="cards"><i></i><i></i><i></i><i></i></div></div><h2>Widgets</h2></a>
+    <a href="broadcast.html"><div class="art"><div class="screen"></div></div><h2>Broadcast</h2></a>
+  </div>
+</main>
+</body>
+</html>
