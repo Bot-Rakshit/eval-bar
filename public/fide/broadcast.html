@@ -45,19 +45,19 @@ html,body{background:#0f0f10;color:#f1f1f1;font-family:Outfit,system-ui,sans-ser
  linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px) 0 0/80px 80px;
  mask-image:radial-gradient(900px 600px at 40% 45%,#000,transparent)}
 /* cameras */
-.cam{position:absolute;left:56px;width:356px;height:404px;border-radius:14px;overflow:hidden;
+.cam{position:absolute;left:52px;width:368px;height:414px;border-radius:14px;overflow:hidden;
  background:radial-gradient(120% 90% at 50% 20%,#2a3d55 0%,#15263b 55%,#0a1626 100%);
  box-shadow:0 18px 40px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.06)}
-.cam.top{top:58px}.cam.bot{top:490px}
-.cam svg{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:300px;filter:blur(1.2px);opacity:.9}
+.cam.top{top:58px}.cam.bot{top:500px}
+.cam svg{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:320px;filter:blur(1.2px);opacity:.9}
 .cam .glow{position:absolute;inset:0;background:radial-gradient(60% 40% at 70% 12%,rgba(255,226,170,.10),transparent 70%)}
 .cam .ct{position:absolute;left:16px;bottom:16px;width:30px;height:6px;border-radius:3px}
 .cam .ct.w{background:#f4f1ea}.cam .ct.b{background:#0d0f12;box-shadow:0 0 0 1px rgba(255,255,255,.35)}
 .cam .edge{position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#c9a24d,rgba(201,162,77,0))}
 /* board */
-.boardwrap{position:absolute;left:440px;top:58px;width:796px;height:796px;padding:18px;border-radius:12px;
+.boardwrap{position:absolute;left:484px;top:110px;width:752px;height:752px;padding:16px;border-radius:12px;
  background:linear-gradient(160deg,#1a2f47,#0f2136);box-shadow:0 30px 60px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.06)}
-#board{position:relative;width:760px;height:760px;border-radius:4px;overflow:hidden}
+#board{position:relative;width:720px;height:720px;border-radius:4px;overflow:hidden}
 .sq{position:relative;display:grid;place-items:center}
 .sq.l{background:#e6dcc8}.sq.d{background:#9c8467}
 .sq.hl::before{content:"";position:absolute;inset:0;background:rgba(214,178,74,.48)}
@@ -68,7 +68,7 @@ html,body{background:#0f0f10;color:#f1f1f1;font-family:Outfit,system-ui,sans-ser
 .coord.r{left:5px;top:4px}.coord.f{right:6px;bottom:2px}
 .sq.l .coord{color:#9c8467}.sq.d .coord{color:#e6dcc8}
 /* standings */
-.stand{position:absolute;left:1408px;top:58px;width:456px;height:836px;border-radius:14px;overflow:hidden;
+.stand{position:absolute;left:1272px;top:58px;width:592px;height:856px;border-radius:14px;overflow:hidden;
  background:linear-gradient(180deg,rgba(10,30,52,.92),rgba(7,22,40,.92));box-shadow:0 18px 40px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.06)}
 .st-h{height:66px;padding:24px 28px 0}
 .st-h .k{font-family:Sora;font-weight:800;font-size:15px;letter-spacing:3px;color:#c9a24d}
@@ -78,7 +78,7 @@ html,body{background:#0f0f10;color:#f1f1f1;font-family:Outfit,system-ui,sans-ser
  transition:transform .9s cubic-bezier(.65,0,.35,1),background .6s}
 .row .rk{width:40px;font-family:Sora;font-weight:700;font-size:22px;color:#8ea3bb;font-variant-numeric:tabular-nums}
 .row .fd{width:52px;height:24px;border-radius:5px;background:rgba(255,255,255,.08);display:grid;place-items:center;font-size:12.5px;font-weight:700;letter-spacing:1.2px;color:#b9c7d8;margin-right:16px}
-.row .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;font-size:21px;font-weight:500;letter-spacing:.2px}
+.row .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;font-size:24px;font-weight:500;letter-spacing:.2px}
 .row .pt{display:inline-block;margin-left:auto;font-family:Sora;font-weight:700;font-size:25px;font-variant-numeric:tabular-nums}
 .row.feat .nm{font-weight:700}
 .row.feat::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:2px;background:#c9a24d}
@@ -142,7 +142,7 @@ html,body{background:#0f0f10;color:#f1f1f1;font-family:Outfit,system-ui,sans-ser
 .bar .intel .msg{min-width:226px}
 .bar .intel .tag{font-size:13px;letter-spacing:2.5px;padding:6px 11px}
 .bar .intel .msg{font-size:17px;white-space:normal;line-height:1.25}
-.round{flex:1;min-width:0;display:flex;align-items:center;padding:0 22px;border-left:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.025)}
+.round{flex:1;min-width:0;display:flex;align-items:center;padding:0 40px}
 @keyframes pp{50%{opacity:.35}}
 .tiles{flex:1;min-width:0;display:flex;gap:14px}
 .tile{flex:1;min-width:0;position:relative;height:104px;border-radius:11px;background:rgba(255,255,255,.045);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);padding:10px 16px 13px;display:flex;flex-direction:column;gap:6px;overflow:hidden}
@@ -164,32 +164,24 @@ html,body{background:#0f0f10;color:#f1f1f1;font-family:Outfit,system-ui,sans-ser
 .tile.done .tbar{opacity:.35}
 .tile.fresh{animation:tf 2.4s ease-out}
 @keyframes tf{0%{box-shadow:inset 0 0 0 2px #c9a24d,0 0 0 rgba(201,162,77,0)}15%{box-shadow:inset 0 0 0 2px #c9a24d,0 0 26px rgba(201,162,77,.55)}100%{box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}}
-/* vertical win chances: Black on top, White at the bottom */
-.vwc{position:absolute;left:1262px;top:58px;width:120px;height:836px;display:flex;flex-direction:column;align-items:stretch;gap:12px}
-.vwc .vn{display:flex;flex-direction:column;align-items:center;gap:8px;font-family:Sora;font-weight:800;font-size:17px;letter-spacing:.6px;line-height:1;white-space:nowrap}
-.vwc .vn .chip{width:20px;height:20px;border-radius:5px}
-.vwc .vsegs{position:relative;flex:1;display:flex;flex-direction:column;border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 24px 50px rgba(0,0,0,.4)}
-.vwc .seg{font-size:24px;transition:flex-basis 1.1s cubic-bezier(.4,0,.2,1)}
-.vwc .seg span{display:block}
-/* insight pill under the board, only when there is a story */
-.pill{position:absolute;left:440px;width:796px;top:872px;height:58px;display:flex;align-items:center;justify-content:center;gap:16px;
- transition:opacity .45s,transform .45s cubic-bezier(.2,.7,.2,1)}
-.pill.off{opacity:0;transform:translateY(8px)}
-.pill .tag{font-family:Sora;font-weight:800;font-size:16px;letter-spacing:3px;padding:9px 16px;border-radius:7px}
-.pill .msg{font-size:23px;font-weight:600;color:#eef2f7;white-space:nowrap}
+/* thin win-chance strip on the board's edge: Black's share on top, White's at the bottom */
+.vwc{position:absolute;left:448px;top:110px;width:28px;height:752px;display:flex;flex-direction:column;border-radius:8px;overflow:hidden;
+ box-shadow:0 0 0 1px rgba(255,255,255,.16),0 18px 40px rgba(0,0,0,.4)}
+.vwc .seg{font-size:13px;font-weight:800;transition:flex-basis 1.1s cubic-bezier(.4,0,.2,1)}
+.vwc .seg span{display:block;letter-spacing:-.5px}
+/* name bars above (Black) and below (White) the board */
+.nbar{position:absolute;left:448px;width:788px;height:44px;display:flex;align-items:center;gap:14px;padding:0 6px}
+.nbar.top{top:58px}.nbar.bot{top:870px}
+.nbar .chip{width:22px;height:22px;border-radius:6px}
+.nbar .nm{font-family:Sora;font-weight:800;font-size:28px;letter-spacing:.5px;line-height:1}
+.nbar .fd{font-size:15px;font-weight:700;letter-spacing:2.5px;color:#9fb2c8;padding:4px 8px;border-radius:5px;background:rgba(255,255,255,.07)}
+.nbar .el{font-family:Sora;font-size:16px;font-weight:600;color:#8ea3bb}
+/* the story tag lives in the name bar of the player it is about */
+.pill{margin-left:auto;display:flex;align-items:center;gap:12px;transition:opacity .45s,transform .45s cubic-bezier(.2,.7,.2,1)}
+.pill.off{opacity:0;transform:translateX(10px)}
+.pill .tag{font-family:Sora;font-weight:800;font-size:14px;letter-spacing:2.5px;padding:8px 13px;border-radius:7px}
+.pill .msg{font-size:19px;font-weight:600;color:#eef2f7;white-space:nowrap}
 .pill.swap .tag,.pill.swap .msg{animation:inn .5s ease-out}
-/* bottom bar: the whole round */
-.rstats{width:560px;flex:none;display:flex;align-items:center;gap:30px;padding:0 34px}
-.pips{display:grid;grid-template-columns:repeat(4,26px);gap:9px}
-.pip{width:26px;height:26px;border-radius:7px;transition:background .6s,box-shadow .6s}
-.pip.live{background:#c9a24d;animation:pp 1.8s ease-in-out infinite}
-.pip.w{background:#f2efe8}.pip.b{background:#0d0f12;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.45)}.pip.d{background:#7d8794}
-.cnts{display:flex;gap:26px}
-.cnt{display:flex;flex-direction:column;align-items:center;gap:8px}
-.cnt b{font-family:Sora;font-weight:800;font-size:40px;line-height:1;font-variant-numeric:tabular-nums}
-.cnt i{display:block;width:34px;height:8px;border-radius:4px}
-.cnt i.live{background:#c9a24d}.cnt i.dec{background:linear-gradient(90deg,#f2efe8 50%,#0d0f12 50%);box-shadow:0 0 0 1px rgba(255,255,255,.3)}.cnt i.drw{background:#7d8794}
-.cnt b.bump{animation:tick .5s ease-out}
 </style>
 </head>
 <body>
@@ -213,21 +205,14 @@ html,body{background:#0f0f10;color:#f1f1f1;font-family:Outfit,system-ui,sans-ser
      <div class="edge"></div><span class="ct w"></span>
     </div>
     <div class="boardwrap"><div id="board"></div></div>
-    <div class="vwc">
-     <div class="vn"><span class="chip b"></span><span>NAKAMURA</span></div>
-     <div class="vsegs" id="segs"><div class="seg b" id="sb"><span></span></div><div class="seg d" id="sd"><span></span></div><div class="seg w" id="sw"><span></span></div><div class="flash" id="flash"></div></div>
-     <div class="vn"><span>CARLSEN</span><span class="chip w"></span></div>
-    </div>
-    <div class="pill off" id="intel"><div class="tag" id="tag"></div><div class="msg" id="msg"></div></div>
+    <div class="nbar top" id="nbTop"><span class="chip b"></span><span class="nm">NAKAMURA</span><span class="fd">USA</span><span class="el">2804</span></div>
+    <div class="vwc" id="segs"><div class="seg b" id="sb"><span></span></div><div class="seg d" id="sd"><span></span></div><div class="seg w" id="sw"><span></span></div><div class="flash" id="flash"></div></div>
+    <div class="nbar bot" id="nbBot"><span class="chip w"></span><span class="nm">CARLSEN</span><span class="fd">NOR</span><span class="el">2831</span><div class="pill off" id="intel"><div class="tag" id="tag"></div><div class="msg" id="msg"></div></div></div>
     <div class="stand">
      <div class="st-h"><div class="t">Standings</div></div><div class="shim" id="shim"></div>
      <div class="rows" id="rows"></div>
     </div>
     <div class="bar">
-     <div class="rstats">
-      <div class="pips" id="pips"></div>
-      <div class="cnts"><div class="cnt"><b id="nLive">0</b><i class="live"></i></div><div class="cnt"><b id="nDec">0</b><i class="dec"></i></div><div class="cnt"><b id="nDrw">0</b><i class="drw"></i></div></div>
-     </div>
      <div class="round"><div class="tiles" id="tiles"></div></div>
     </div>
    </div>
@@ -307,7 +292,7 @@ function wdl(e){
 const sw=document.getElementById('sw'),sd=document.getElementById('sd'),sb=document.getElementById('sb');
 function setBar(p){
   [[sw,p[0]],[sd,p[1]],[sb,p[2]]].forEach(([el,v])=>{
-    el.style.flexBasis=v+'%';el.firstChild.textContent=v+'%';el.firstChild.style.opacity=v>=11?1:0;
+    el.style.flexBasis=v+'%';el.firstChild.textContent=v;el.firstChild.style.opacity=v>=7?1:0;
   });
 }
 // --- insights
@@ -330,7 +315,10 @@ function insight(i){
 function showInsight(r){
   const now=performance.now();
   if(!r){if(now>=holdUntil){intel.classList.add('off');curTag=null;}return;}
-  holdUntil=now+4600;intel.classList.remove('off');
+  holdUntil=now+4600;
+  const home=r[1].startsWith(BN)?document.getElementById('nbTop'):document.getElementById('nbBot');
+  if(intel.parentNode!==home)home.appendChild(intel);
+  intel.classList.remove('off');
   const [t,m]=r;
   if(t===curTag&&msgEl.textContent===m)return;
   curTag=t;tagEl.className='tag '+t;tagEl.textContent=t;msgEl.textContent=m;
@@ -402,20 +390,10 @@ function initRound(){
   tilesEl.innerHTML=BOARDS.map(o=>'<div class="tile hide" id="t'+o.b+'" style="order:'+o.b+'"><div class="tb"><span>B'+o.b+'</span><i class="lv"></i></div><div class="pr w"><u></u><span>'+o.w+'</span></div><div class="pr b"><u></u><span>'+o.k+'</span></div><div class="tbar"><div class="w"></div><div class="d"></div><div class="b"></div></div></div>').join('');
   renderRound();
 }
-function renderStats(){
-  // board 1 is the featured game; then the other boards in order
-  const all=[featDone?{done:true,res:featDone}:{done:false}].concat(BOARDS);
-  document.getElementById('pips').innerHTML=all.map(o=>'<i class="pip '+(!o.done?'live':o.res==='1–0'?'w':o.res==='0–1'?'b':'d')+'"></i>').join('');
-  const set=(id,v)=>{const el=document.getElementById(id);if(el.textContent!==String(v)){el.textContent=v;el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump');}};
-  set('nLive',all.filter(o=>!o.done).length);
-  set('nDec',all.filter(o=>o.done&&o.res!=='½–½').length);
-  set('nDrw',all.filter(o=>o.done&&o.res==='½–½').length);
-}
 function renderRound(){
-  renderStats();
-  // priority: boards in play, then most recently finished; max 4, shown in board order
+  // every other board, in board order
   const live=BOARDS.filter(o=>!o.done),fin=BOARDS.filter(o=>o.done).sort((a,b)=>b.fin-a.fin);
-  const pick=new Set(live.concat(fin).slice(0,4));
+  const pick=new Set(live.concat(fin).slice(0,6));
   BOARDS.forEach(o=>{
     const t=document.getElementById('t'+o.b);
     const show=pick.has(o),wasHidden=t.classList.contains('hide');
