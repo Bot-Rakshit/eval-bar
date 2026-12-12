@@ -182,6 +182,67 @@ html,body{background:#0f0f10;color:#f1f1f1;font-family:Outfit,system-ui,sans-ser
 .pill .tag{font-family:Sora;font-weight:800;font-size:14px;letter-spacing:2.5px;padding:8px 13px;border-radius:7px}
 .pill .msg{font-size:19px;font-weight:600;color:#eef2f7;white-space:nowrap}
 .pill.swap .tag,.pill.swap .msg{animation:inn .5s ease-out}
+/* ===== widget polish ===== */
+/* standings: a quiet table */
+.stand{background:linear-gradient(180deg,rgba(8,26,46,.82),rgba(6,20,36,.82))}
+.st-h{height:64px;padding:26px 30px 0}
+.st-h .t{font-size:15px;letter-spacing:3.5px;text-transform:uppercase;color:#c9a24d}
+.rows{margin:6px 18px 0}
+.row{border-radius:0;padding:0 14px;box-shadow:inset 0 -1px 0 rgba(255,255,255,.06)}
+.row.alt{background:none}
+.row .rk{width:44px;font-size:21px;color:#6f86a1}
+.row .fd{width:auto;height:auto;background:none;margin-right:18px;font-size:14px;letter-spacing:2px;color:#6f86a1}
+.row .nm{font-size:24px;font-weight:500}
+.row .pt{font-size:27px}
+.row.top3 .rk{color:#d9b45a}
+.row.climb{background:linear-gradient(90deg,rgba(201,162,77,.16),rgba(201,162,77,0))}
+/* name bars: plain federation and rating */
+.nbar .fd{background:none;padding:0;color:#8ea3bb}
+/* other boards: a scoreboard */
+.tiles{gap:0}
+.tile{height:104px;border-radius:0;background:none;box-shadow:none;padding:12px 22px;gap:7px}
+.tile+.tile{box-shadow:inset 1px 0 0 rgba(255,255,255,.08)}
+.tile .tb{height:16px;font-size:12px;letter-spacing:1.5px;color:#5d7591}
+.tile .pr{font-size:20px;gap:10px}
+.tile .pr .sc{margin-left:auto;font-style:normal;font-family:Sora;font-weight:800;font-size:21px;min-width:16px;text-align:right;font-variant-numeric:tabular-nums}
+.tile .pr.won .sc{color:#e7c873}
+.tile .tbar{height:6px;border-radius:3px;margin-top:auto}
+.tile.done .tbar{visibility:hidden}
+.tile .rc{display:none}
+.tile.fresh{animation:tf2 2.4s ease-out}
+@keyframes tf2{0%{background:rgba(201,162,77,0)}15%{background:rgba(201,162,77,.18)}100%{background:rgba(201,162,77,0)}}
+/* ===== moment banners: take over the bottom bar with a wipe ===== */
+.mb{position:absolute;inset:0;z-index:6;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:stretch;
+ background:linear-gradient(90deg,var(--wash,rgba(201,162,77,.16)),transparent 55%),linear-gradient(180deg,#0a2240,#061629);
+ clip-path:inset(0 100% 0 0);pointer-events:none}
+.mb.in{animation:mbin .55s cubic-bezier(.23,1,.32,1) forwards}
+.mb.out{animation:mbout .38s cubic-bezier(.7,0,.84,0) forwards}
+@keyframes mbin{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes mbout{from{clip-path:inset(0 0 0 0)}to{clip-path:inset(0 0 0 100%)}}
+.mb .slab{position:relative;display:flex;align-items:center;padding:0 70px 0 44px;background:var(--tone,#c9a24d);color:#071a30;
+ clip-path:polygon(0 0,100% 0,calc(100% - 34px) 100%,0 100%);overflow:hidden}
+.mb.in .slab{animation:slab .5s cubic-bezier(.23,1,.32,1) .12s both}
+@keyframes slab{from{transform:translateX(-60px);opacity:0}to{transform:none;opacity:1}}
+.mb .slab b{font-family:Sora;font-weight:800;font-size:40px;letter-spacing:1px;line-height:1;white-space:nowrap}
+.mb .slab::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-120%)}
+.mb.in .slab::after{animation:sheen .9s ease-out .6s both}
+@keyframes sheen{to{transform:translateX(120%)}}
+.mb .who{display:flex;align-items:center;gap:22px;padding:0 36px;min-width:0}
+.mb.in .who{animation:who .55s cubic-bezier(.23,1,.32,1) .22s both}
+@keyframes who{from{transform:translateX(26px);opacity:0;filter:blur(6px)}to{transform:none;opacity:1;filter:none}}
+.mb .who .chip{width:30px;height:30px;border-radius:8px;flex:none}
+.mb .who .big{font-family:Sora;font-weight:800;font-size:58px;letter-spacing:.5px;line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+ text-shadow:0 2px 0 rgba(0,0,0,.3),0 10px 26px rgba(0,0,0,.35)}
+.mb .who .vs{font-family:Sora;font-weight:700;font-size:28px;color:#8ea3bb}
+.mb .meta{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:10px;padding:0 44px 0 12px}
+.mb.in .meta{animation:who .5s cubic-bezier(.23,1,.32,1) .32s both}
+.mb .meta .bd{font-family:Sora;font-weight:700;font-size:15px;letter-spacing:3px;color:#c9a24d;white-space:nowrap}
+.mb .meta .fact{font-family:Sora;font-weight:800;font-size:38px;color:var(--tone,#c9a24d);font-variant-numeric:tabular-nums;white-space:nowrap}
+.mb .drain{position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--tone,#c9a24d);transform-origin:left;opacity:.9}
+.mb.in .drain{animation:drain var(--ms,5000ms) linear both}
+@keyframes drain{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+.round{transition:opacity .3s,filter .3s}
+.bar.taken .round{opacity:0;filter:blur(4px)}
 </style>
 </head>
 <body>
@@ -212,7 +273,8 @@ html,body{background:#0f0f10;color:#f1f1f1;font-family:Outfit,system-ui,sans-ser
      <div class="st-h"><div class="t">Standings</div></div><div class="shim" id="shim"></div>
      <div class="rows" id="rows"></div>
     </div>
-    <div class="bar">
+    <div class="bar" id="bar">
+     <div class="mb" id="mb"><div class="slab"><b id="mbTag"></b></div><div class="who" id="mbWho"></div><div class="meta"><span class="bd" id="mbBd"></span><span class="fact" id="mbFact"></span></div><div class="drain"></div></div>
      <div class="round"><div class="tiles" id="tiles"></div></div>
     </div>
    </div>
@@ -325,6 +387,11 @@ function showInsight(r){
   intel.classList.remove('swap');void intel.offsetWidth;intel.classList.add('swap');
   
   if(t==='BLUNDER'){flash.classList.remove('on');void flash.offsetWidth;flash.classList.add('on');}
+  if(t==='BLUNDER'||t==='TURNAROUND'){
+    lastMoment=performance.now();
+    const who=m.startsWith(BN)?BN:WN, side=who===BN?'b':'w', drop=(m.match(/drops (\d+)/)||[])[1];
+    moment(t,chip(side)+'<span class="big">'+who.toUpperCase()+'</span>','BOARD 1',drop?'−'+drop:(wdl(EVALS[Math.max(0,ply-1)])[side==='w'?0:2])+'%');
+  }
 }
 // --- game loop
 const START=52;
@@ -387,7 +454,7 @@ let BOARDS,rt,featDone=null;
 const tilesEl=document.getElementById('tiles');
 function initRound(){
   BOARDS=BOARDS0.map(o=>Object.assign({},o,{done:o.end===0,fin:-1}));rt=0;featDone=null;
-  tilesEl.innerHTML=BOARDS.map(o=>'<div class="tile hide" id="t'+o.b+'" style="order:'+o.b+'"><div class="tb"><span>B'+o.b+'</span><i class="lv"></i></div><div class="pr w"><u></u><span>'+o.w+'</span></div><div class="pr b"><u></u><span>'+o.k+'</span></div><div class="tbar"><div class="w"></div><div class="d"></div><div class="b"></div></div></div>').join('');
+  tilesEl.innerHTML=BOARDS.map(o=>'<div class="tile hide" id="t'+o.b+'" style="order:'+o.b+'"><div class="tb"><span>B'+o.b+'</span><i class="lv"></i></div><div class="pr w"><u></u><span>'+o.w+'</span><em class="sc"></em></div><div class="pr b"><u></u><span>'+o.k+'</span><em class="sc"></em></div><div class="tbar"><div class="w"></div><div class="d"></div><div class="b"></div></div></div>').join('');
   renderRound();
 }
 function renderRound(){
@@ -404,6 +471,9 @@ function renderRound(){
     const p=o.done?(o.res==='1–0'?[100,0,0]:o.res==='0–1'?[0,0,100]:[0,100,0]):wdl(o.ev);
     t.querySelectorAll('.tbar div').forEach((d,i)=>d.style.flexBasis=p[i]+'%');
     const prs=t.querySelectorAll('.pr');prs[0].classList.toggle('lost',o.done&&o.res==='0–1');prs[1].classList.toggle('lost',o.done&&o.res==='1–0');
+    prs[0].classList.toggle('won',o.done&&o.res==='1–0');prs[1].classList.toggle('won',o.done&&o.res==='0–1');
+    const sc=o.done?(o.res==='1–0'?['1','0']:o.res==='0–1'?['0','1']:['½','½']):['',''];
+    prs[0].querySelector('.sc').textContent=sc[0];prs[1].querySelector('.sc').textContent=sc[1];
     if(o.done&&!t.querySelector('.rc')){const rc=document.createElement('span');rc.className='rc'+(o.res==='½–½'?' dr':'');rc.textContent=o.res==='½–½'?'½':o.res;t.querySelector('.tb').appendChild(rc);}
   });
 }
@@ -419,7 +489,10 @@ setInterval(()=>{
     if(o.done)return;
     const toGo=o.end-rt,target=o.res==='1–0'?5:o.res==='0–1'?-5:0;
     o.ev+=toGo<20?(target-o.ev)*0.18:(Math.random()-.5)*0.35;
-    if(rt>=o.end){o.done=true;o.fin=rt;const [a,b]=PTS[o.res];award(o.full[0],a);award(o.full[1],b);layout();
+    if(rt>=o.end){o.done=true;o.fin=rt;lastMoment=performance.now();
+      if(o.res==='½–½')moment('DRAW',chip('w')+'<span class="big">'+o.w+'</span><span class="vs">–</span><span class="big">'+o.k+'</span>'+chip('b'),'BOARD '+o.b,'½–½');
+      else moment('WIN',chip(o.res==='1–0'?'w':'b')+'<span class="big">'+(o.res==='1–0'?o.w:o.k)+'</span>','BOARD '+o.b,o.res);
+const [a,b]=PTS[o.res];award(o.full[0],a);award(o.full[1],b);layout();
       const t=document.getElementById('t'+o.b);t.classList.remove('fresh');void t.offsetWidth;t.classList.add('fresh');}
   });
   renderRound();
@@ -430,6 +503,33 @@ function resetStandings(){
   void rowsEl.offsetWidth;ST.forEach(x=>x.el.style.transition='');initRound();
 }
 initRound();
+
+// --- moment banners: one at a time, queued, wiping over the board strip
+var TONES={BLUNDER:['#ff5a5f','rgba(255,90,95,.2)'],TURNAROUND:['#e7c873','rgba(231,200,115,.18)'],WIN:['#e7c873','rgba(231,200,115,.16)'],
+ DRAW:['#c3ccd6','rgba(195,204,214,.12)'],SHARP:['#f5a524','rgba(245,165,36,.16)']};
+var mbEl=document.getElementById("mb"),barEl=document.getElementById("bar");
+var mbQ=[],mbBusy=false;
+function chip(c){return '<span class="chip '+c+'"></span>';}
+function moment(tag,whoHtml,board,fact,ms){mbQ.push({tag,whoHtml,board,fact,ms:ms||5200});if(!mbBusy)nextMoment();}
+function nextMoment(){
+  const m=mbQ.shift();if(!m){mbBusy=false;return;}
+  mbBusy=true;const t=TONES[m.tag]||TONES.WIN;
+  mbEl.style.setProperty('--tone',t[0]);mbEl.style.setProperty('--wash',t[1]);mbEl.style.setProperty('--ms',m.ms+'ms');
+  document.getElementById('mbTag').textContent=m.tag;document.getElementById('mbWho').innerHTML=m.whoHtml;
+  document.getElementById('mbBd').textContent=m.board;document.getElementById('mbFact').textContent=m.fact;
+  mbEl.classList.remove('out','in');void mbEl.offsetWidth;mbEl.classList.add('in');barEl.classList.add('taken');
+  setTimeout(()=>{mbEl.classList.remove('in');mbEl.classList.add('out');barEl.classList.remove('taken');
+    setTimeout(()=>{mbEl.classList.remove('out');setTimeout(nextMoment,1800);},400);},m.ms);
+}
+// quiet stretches: spotlight the sharpest live board every ~22s
+var lastMoment=performance.now();
+setInterval(()=>{
+  if(mbBusy||performance.now()-lastMoment<22000)return;
+  const live=BOARDS.filter(o=>!o.done);if(!live.length)return;
+  const o=live.sort((a,b)=>Math.abs(b.ev)-Math.abs(a.ev))[0];const p=wdl(o.ev);
+  lastMoment=performance.now();
+  moment('SHARP',chip('w')+'<span class="big">'+o.w+'</span><span class="vs">–</span><span class="big">'+o.k+'</span>'+chip('b'),'BOARD '+o.b,p[0]+' · '+p[1]+' · '+p[2],4600);
+},2000);
 </script>
 </body>
 </html>
