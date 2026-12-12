@@ -13,63 +13,45 @@
   #stage { position:absolute; left:0; top:0; width:1920px; height:1080px; background:#fff; transform-origin:0 0; }
 
   .bar {
-    position:absolute; left:0; right:0; bottom:0; height:120px;
+    position:absolute; left:0; right:0; bottom:0; height:178px;
     background:linear-gradient(180deg,#112a43 0%,#0b1f33 52%,#09192a 100%);
     color:#fff; font-family:'Outfit',system-ui,sans-serif;
-    display:grid; grid-template-columns:540px 1fr 660px; align-items:center;
-    overflow:hidden;
+    display:grid; grid-template-columns:repeat(5,1fr);
     box-shadow:0 -18px 40px -22px rgba(11,31,51,.45);
   }
-  .bar::before {
-    content:""; position:absolute; left:0; right:0; top:0; height:4px;
-    background:var(--accent); transition:background .6s ease; z-index:2;
-  }
-  .tint { position:absolute; inset:0; opacity:0; pointer-events:none; z-index:0;
-    background:radial-gradient(120% 220% at 50% 0%, var(--flash, #e5484d) 0%, transparent 70%); }
-  .bar.flash .tint { animation:flash 1.9s cubic-bezier(.2,.7,.2,1); }
-  .bar.flash-soft .tint { animation:flashSoft 1.6s cubic-bezier(.2,.7,.2,1); }
-  @keyframes flash { 0%{opacity:0} 10%{opacity:.55} 30%{opacity:.18} 45%{opacity:.4} 100%{opacity:0} }
-  @keyframes flashSoft { 0%{opacity:0} 15%{opacity:.28} 100%{opacity:0} }
+  .cell { position:relative; padding:22px 26px 20px; display:flex; flex-direction:column; gap:12px; min-width:0; overflow:hidden; }
+  .cell + .cell::before { content:""; position:absolute; left:0; top:24px; bottom:24px; width:1px; background:rgba(255,255,255,.10); }
+  .cell::after { content:""; position:absolute; left:0; right:0; top:0; height:4px; background:var(--accent, rgba(255,255,255,.08)); transition:background .6s ease; }
+  .tint { position:absolute; inset:0; opacity:0; pointer-events:none;
+    background:radial-gradient(130% 160% at 50% 0%, var(--flash, #e5484d) 0%, transparent 70%); }
+  .cell.flash .tint { animation:flash 2.2s cubic-bezier(.2,.7,.2,1); }
+  .cell.flash-soft .tint { animation:flashSoft 1.6s cubic-bezier(.2,.7,.2,1); }
+  @keyframes flash { 0%{opacity:0} 10%{opacity:.6} 30%{opacity:.2} 45%{opacity:.45} 100%{opacity:0} }
+  @keyframes flashSoft { 0%{opacity:0} 15%{opacity:.3} 100%{opacity:0} }
 
-  .col { position:relative; z-index:1; height:100%; display:flex; align-items:center; }
-  .col + .col::after { content:""; position:absolute; left:0; top:28px; bottom:28px; width:1px; background:rgba(255,255,255,.10); }
-
-  .swap { transition:opacity .26s ease, transform .26s cubic-bezier(.2,.7,.2,1); }
-  .out .swap { opacity:0; transform:translateY(12px); }
-  .swap.d1 { transition-delay:.04s } .swap.d2 { transition-delay:.08s }
-
-  /* players */
-  .players { padding-left:56px; }
-  .players .rows { display:flex; flex-direction:column; gap:6px; }
-  .p { display:flex; align-items:center; gap:16px; height:40px; }
-  .pip { width:14px; height:14px; border-radius:3px; flex:none; }
+  .names { position:relative; display:flex; justify-content:space-between; align-items:center; gap:10px; }
+  .pl { display:flex; align-items:center; gap:9px; min-width:0; }
+  .pl.bk { flex-direction:row-reverse; }
+  .pip { width:12px; height:12px; border-radius:3px; flex:none; }
   .pip.w { background:#fff; }
   .pip.b { background:#000; box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55); }
-  .name { font-size:30px; font-weight:700; letter-spacing:.02em; line-height:1; white-space:nowrap; }
-  .fed { font-size:14px; font-weight:600; letter-spacing:.16em; color:rgba(255,255,255,.55); padding-top:6px; }
-  .elo { font-family:'Sora',sans-serif; font-size:13px; font-weight:500; color:rgba(255,255,255,.32); padding-top:6px; }
+  .name { font-size:21px; font-weight:700; letter-spacing:.02em; line-height:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 
-  /* win chances */
-  .centre { padding:0 44px; }
-  .track { position:relative; width:100%; height:60px; border-radius:10px; overflow:hidden; display:flex;
+  .track { position:relative; width:100%; height:42px; border-radius:8px; overflow:hidden; display:flex; flex:none;
     background:#05070a; box-shadow:0 0 0 1px rgba(255,255,255,.08), 0 8px 22px -10px rgba(0,0,0,.6); }
   .seg { height:100%; flex:none; display:flex; align-items:center; justify-content:center; overflow:hidden;
-    transition:width .7s cubic-bezier(.65,0,.35,1); font-family:'Sora',sans-serif; font-size:26px; font-weight:600;
-    font-variant-numeric:tabular-nums; letter-spacing:-.01em; white-space:nowrap; }
-  .instant .seg { transition:none; }
-  .seg.w { background:#fff; color:var(--ink); box-shadow:inset 0 0 0 1.5px #0b1f33; }
+    transition:width .7s cubic-bezier(.65,0,.35,1); font-family:'Sora',sans-serif; font-size:19px; font-weight:600;
+    font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .seg.w { background:#fff; color:#0b1f33; box-shadow:inset 0 0 0 1.5px #0b1f33; }
   .seg.d { background:#98a2ad; color:#0b1f33; }
   .seg.b { background:#05070a; color:#fff; box-shadow:inset 0 0 0 1px rgba(255,255,255,.14); }
   .seg span { transition:opacity .3s ease; }
   .seg.hide span { opacity:0; }
 
-  /* insight */
-  .insight { padding:0 56px 0 40px; gap:18px; min-width:0; }
-  .ins { display:flex; align-items:center; gap:18px; min-width:0; transition:opacity .18s ease, transform .18s ease; }
+  .ins { position:relative; display:flex; align-items:center; gap:12px; min-width:0; height:28px; transition:opacity .18s ease, transform .18s ease; }
   .ins.chg { opacity:0; transform:translateY(6px); }
-  .tag { flex:none; font-size:14px; font-weight:700; letter-spacing:.16em; padding:8px 13px 7px; border-radius:6px;
-    line-height:1; white-space:nowrap; transition:background .3s ease, color .3s ease; }
-  .txt { font-size:22px; font-weight:500; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:rgba(255,255,255,.92); }
+  .tag { flex:none; font-size:12px; font-weight:700; letter-spacing:.14em; padding:7px 10px 6px; border-radius:5px; line-height:1; white-space:nowrap; }
+  .txt { font-size:16px; font-weight:500; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:rgba(255,255,255,.88); }
   .tag[data-tone=red]    { background:#e5484d; color:#fff; }
   .tag[data-tone=amber]  { background:#f5a524; color:#1d1303; }
   .tag[data-tone=sharp]  { background:transparent; color:#f5b544; box-shadow:inset 0 0 0 1.5px #f5b544; }
@@ -82,19 +64,7 @@
 </head>
 <body>
 <div id="stage">
-  <div class="bar" id="bar">
-    <div class="tint"></div>
-    <div class="col players"><div class="rows swap">
-      <div class="p"><i class="pip w"></i><span class="name" id="wn"></span><span class="fed" id="wf"></span><span class="elo" id="wr"></span></div>
-      <div class="p"><i class="pip b"></i><span class="name" id="bn"></span><span class="fed" id="bf"></span><span class="elo" id="br"></span></div>
-    </div></div>
-    <div class="col centre"><div class="track swap d1" id="track">
-      <div class="seg w" id="sw"><span></span></div>
-      <div class="seg d" id="sd"><span></span></div>
-      <div class="seg b" id="sb"><span></span></div>
-    </div></div>
-    <div class="col insight"><div class="ins swap d2" id="ins"><span class="tag" id="tag"></span><span class="txt" id="txt"></span></div></div>
-  </div>
+  <div class="bar" id="bar"></div>
 </div>
 <script>
 (() => {
@@ -146,9 +116,9 @@
       keys: [[0,.3],[12,.5],[18,1],[22,1.6],[26,.9],[30,2.2],[33,1.4],[34,-1.2],[38,-1.6],[44,-2.6],[50,-4],[56,-7],[60,-10],[61,-99]] },
     { w: ['CARUANA', 'USA', 2795], b: ['ERIGAISI', 'IND', 2771], start: 22, seed: 37,
       keys: [[0,.2],[10,.1],[16,-.3],[20,-.8],[24,-.4],[28,-1.3],[31,-.6],[34,-1.9],[36,-2.1],[37,.6],[39,1.4],[44,2.2],[50,4.5],[54,9],[55,99]] },
-    { w: ['JU WENJUN', 'CHN', 2560], b: ['GORYACHKINA', 'FID', 2545], start: 2, seed: 41,
+    { w: ['JU', 'CHN', 2560], b: ['GORYACHKINA', 'FID', 2545], start: 2, seed: 41,
       keys: [[0,.3],[14,.2],[20,.7],[24,-.2],[27,.9],[30,-.5],[33,.4],[36,1.2],[38,.4],[39,-1],[43,-.8],[46,-1.4],[47,1.5],[52,2.6],[58,4],[63,8],[64,99]] },
-    { w: ['ABDUSATTOROV', 'UZB', 2766], b: ['NEPOMNIACHTCHI', 'FID', 2757], start: 16, seed: 53,
+    { w: ['ABDUSATTOROV', 'UZB', 2766], b: ['SO', 'USA', 2753], start: 16, seed: 53,
       keys: [[0,.3],[8,.4],[14,.6],[18,1.2],[21,.6],[24,1.5],[26,1.9],[27,-.4],[30,-1.1],[36,-2.3],[42,-3.8],[48,-7],[50,-99]] },
   ];
   const nice = s => s.split(' ').map(w => w[0] + w.slice(1).toLowerCase()).join(' ');
@@ -203,84 +173,53 @@
     return { tag: 'EQUAL', text: 'Nothing between them' };
   }
 
-  /* ---------- rendering ---------- */
-  const $ = id => document.getElementById(id);
-  const bar = $('bar'), track = $('track'), ins = $('ins');
-  const segs = [$('sw'), $('sd'), $('sb')];
-  let cur = 0, shownAt = performance.now(), switching = false, shownKey = '';
+  /* ---------- rendering: every game in its own cell ---------- */
+  const bar = document.getElementById('bar');
+  games.forEach(g => {
+    const c = document.createElement('div'); c.className = 'cell';
+    c.innerHTML = `<div class="tint"></div>
+      <div class="names"><div class="pl"><i class="pip w"></i><span class="name">${g.w[0]}</span></div>
+        <div class="pl bk"><i class="pip b"></i><span class="name">${g.b[0]}</span></div></div>
+      <div class="track"><div class="seg w"><span></span></div><div class="seg d"><span></span></div><div class="seg b"><span></span></div></div>
+      <div class="ins"><span class="tag"></span><span class="txt"></span></div>`;
+    bar.appendChild(c);
+    g.el = c; g.segs = [...c.querySelectorAll('.seg')]; g.insEl = c.querySelector('.ins'); g.shownKey = '';
+  });
 
-  function flash(tone) {
-    const strong = tone === 'red';
-    bar.style.setProperty('--flash', ACCENT[tone] || '#e5484d');
-    bar.classList.remove('flash', 'flash-soft'); void bar.offsetWidth;
-    bar.classList.add(strong ? 'flash' : 'flash-soft');
+  function flash(g, tone) {
+    g.el.style.setProperty('--flash', ACCENT[tone] || '#e5484d');
+    g.el.classList.remove('flash', 'flash-soft'); void g.el.offsetWidth;
+    g.el.classList.add(tone === 'red' ? 'flash' : 'flash-soft');
   }
   function renderBars(g) {
     const p = probs(g.ev[g.idx]), n = pct(p);
-    segs.forEach((s, k) => { s.style.width = (p[k] * 100) + '%'; s.firstChild.textContent = n[k] + '%'; s.classList.toggle('hide', p[k] < .09); });
+    g.segs.forEach((s, k) => { s.style.width = (p[k] * 100) + '%'; s.firstChild.textContent = n[k] + '%'; s.classList.toggle('hide', p[k] < .12); });
   }
   function setInsight(g, immediate) {
     const it = insight(g), key = it.tag + '|' + it.text, tone = TONE[it.tag];
-    bar.style.setProperty('--accent', ACCENT[tone]);
-    if (key === shownKey) return;
-    shownKey = key;
-    const apply = () => { $('tag').textContent = it.tag; $('tag').dataset.tone = tone; $('txt').textContent = it.text; };
+    g.el.style.setProperty('--accent', ACCENT[tone]);
+    if (key === g.shownKey) return;
+    g.shownKey = key;
+    const apply = () => { const t = g.insEl.querySelector('.tag'); t.textContent = it.tag; t.dataset.tone = tone; g.insEl.querySelector('.txt').textContent = it.text; };
     if (immediate) { apply(); return; }
-    ins.classList.add('chg');
-    setTimeout(() => { apply(); ins.classList.remove('chg'); }, 190);
-  }
-  function renderAll(g) {
-    const d = g;
-    $('wn').textContent = d.w[0]; $('wf').textContent = d.w[1]; $('wr').textContent = d.w[2];
-    $('bn').textContent = d.b[0]; $('bf').textContent = d.b[1]; $('br').textContent = d.b[2];
-    track.classList.add('instant'); renderBars(g); void track.offsetWidth; track.classList.remove('instant');
-    shownKey = ''; setInsight(g, true);
-  }
-
-  function switchTo(k, why) {
-    if (switching || k === cur) return;
-    switching = true;
-    bar.classList.add('out');
-    setTimeout(() => {
-      cur = k; shownAt = performance.now(); games[k].shownAt = shownAt;
-      renderAll(games[k]);
-      requestAnimationFrame(() => { bar.classList.remove('out'); switching = false; if (why === 'blunder') setTimeout(() => flash('red'), 180); });
-    }, 300);
+    g.insEl.classList.add('chg');
+    setTimeout(() => { apply(); g.insEl.classList.remove('chg'); }, 190);
   }
 
   /* ---------- game clocks: one ply every 2.2s, staggered, all in parallel ---------- */
-  function step(g, k) {
+  function step(g) {
     g.t++;
     let fired = null;
     if (g.idx >= g.ev.length - 1) {
       if (++g.hold > 7) { g.idx = 0; g.hold = 0; g.events = []; g.leader = null; }
     } else { g.idx++; fired = analyse(g); }
-    if (k === cur && !switching) {
-      renderBars(g); setInsight(g);
-      if (fired === 'BLUNDER') flash('red');
-      else if (fired === 'MISTAKE') flash('amber');
-      else if (fired === 'TURNAROUND') flash('turn');
-    }
+    renderBars(g); setInsight(g);
+    if (fired === 'BLUNDER') flash(g, 'red');
+    else if (fired === 'MISTAKE') flash(g, 'amber');
+    else if (fired === 'TURNAROUND') flash(g, 'turn');
   }
-  games.forEach((g, k) => setTimeout(() => { step(g, k); setInterval(() => step(g, k), 2200); }, 2200 + k * 430));
-
-  /* ---------- director ---------- */
-  setInterval(() => {
-    const now = performance.now(), on = now - shownAt;
-    const curHot = now - games[cur].lastBlunder < 8000;
-    const hot = games.map((g, k) => ({ g, k })).filter(o => o.k !== cur && now - o.g.lastBlunder < 7000 && o.g.lastBlunder > shownAt)
-      .sort((a, b) => b.g.lastBlunder - a.g.lastBlunder)[0];
-    if (hot && on >= 10000 && !curHot) return switchTo(hot.k, 'blunder');
-    if (on >= 25000 || (on >= 18000 && !curHot && insight(games[cur]).tag === 'EQUAL')) {
-      const score = o => { const t = insight(o.g).tag; return ({ BLUNDER: 5, TURNAROUND: 4, SHARP: 3, MISTAKE: 3, 'ONLY MOVE': 3, WINNING: 2, EDGE: 1 }[t] || 0) - o.g.shownAt / 60000; };
-      const next = games.map((g, k) => ({ g, k })).filter(o => o.k !== cur && o.g.ev[o.g.idx] < MATE && o.g.ev[o.g.idx] > -MATE)
-        .sort((a, b) => score(b) - score(a))[0];
-      if (next) switchTo(next.k, 'rotate');
-    }
-  }, 400);
-
-  games[0].shownAt = shownAt;
-  renderAll(games[0]);
+  games.forEach(g => { renderBars(g); setInsight(g, true); });
+  games.forEach((g, k) => setTimeout(() => { step(g); setInterval(() => step(g), 2200); }, 1200 + k * 430));
 })();
 </script>
 </body>
