@@ -1,0 +1,245 @@
+/* A moment takes over the bottom bar: [TAG slab] [chip NAME ...........] [BOARD n / fact]
+   --tone, --wash and --ms (time on air) are set inline per moment. */
+.banner {
+  --slant: 36px; /* one slope for the wipe edge, its light and the slab */
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: stretch;
+  overflow: hidden;
+  pointer-events: none;
+  color: #f3f6fa;
+  background:
+    linear-gradient(90deg, var(--wash) 0%, transparent 55%),
+    linear-gradient(180deg, #0a2240, #061629);
+  clip-path: polygon(0 0, 0 0, calc(0px - var(--slant)) 100%, 0 100%);
+  animation: wipeIn .55s cubic-bezier(.23, 1, .32, 1) forwards;
+}
+
+.banner.out {
+  animation: wipeOut .38s cubic-bezier(.7, 0, .84, 0) forwards; /* OUT_MS in MomentBanner.tsx */
+}
+
+/* slanted edges: the visible part grows from the left, then shrinks off to the right */
+@keyframes wipeIn {
+  from { clip-path: polygon(0 0, 0 0, calc(0px - var(--slant)) 100%, 0 100%); }
+  to { clip-path: polygon(0 0, calc(100% + var(--slant)) 0, 100% 100%, 0 100%); }
+}
+
+@keyframes wipeOut {
+  from { clip-path: polygon(0 0, 100% 0, 100% 100%, calc(0px - var(--slant)) 100%); }
+  to { clip-path: polygon(calc(100% + var(--slant)) 0, 100% 0, 100% 100%, 100% 100%); }
+}
+
+/* a thin line of tone light riding the wipe-in edge */
+.edge {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: calc(100% + var(--slant));
+  transform: translateX(-100%);
+  animation:
+    edgeMove .55s cubic-bezier(.23, 1, .32, 1) both,
+    edgeFade .55s linear both;
+}
+
+.edge::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 2px;
+  background: var(--tone);
+  box-shadow: 0 0 16px 3px var(--tone);
+  transform: skewX(-15.26deg); /* atan(36 / 132): the --slant over the bar's height */
+  transform-origin: 100% 0;
+}
+
+@keyframes edgeMove {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes edgeFade {
+  0%, 70% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* the tag on a slanted tone slab, with one sheen pass */
+.slab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 0 78px 0 48px;
+  overflow: hidden;
+  color: var(--navy);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, .18), rgba(255, 255, 255, 0) 55%),
+    var(--tone);
+  clip-path: polygon(0 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%);
+  animation: slabIn .5s cubic-bezier(.23, 1, .32, 1) .12s both;
+}
+
+.slab::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, .55) 50%, transparent 70%);
+  transform: translateX(-120%);
+  animation: sheen .9s cubic-bezier(.23, 1, .32, 1) .62s both;
+}
+
+.tag {
+  margin-right: -.04em;
+  font-family: var(--font-num);
+  font-weight: 800;
+  font-size: 38px;
+  line-height: 1;
+  letter-spacing: .04em;
+  white-space: nowrap;
+}
+
+@keyframes slabIn {
+  from { opacity: 0; transform: translateX(-60px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes sheen {
+  from { transform: translateX(-120%); }
+  to { transform: translateX(120%); }
+}
+
+/* the name(s), huge */
+.who {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-width: 0;
+  padding: 0 36px 0 30px;
+  animation: rise .55s cubic-bezier(.23, 1, .32, 1) .22s both;
+}
+
+.name {
+  min-width: 0;
+  /* room for the shadow inside the ellipsis box, without moving the line */
+  padding: 14px 0;
+  margin: -14px 0;
+  font-family: var(--font-num);
+  font-weight: 800;
+  font-size: 58px;
+  line-height: 1.12;
+  letter-spacing: .005em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, .3), 0 8px 20px rgba(0, 0, 0, .32);
+}
+
+.compact .name {
+  font-size: 48px;
+}
+
+.vs {
+  flex: none;
+  font-family: var(--font-num);
+  font-weight: 300;
+  font-size: 40px;
+  line-height: 1;
+  color: var(--muted);
+}
+
+.chip {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+}
+
+.chipWhite {
+  background: var(--cream);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .2), 0 4px 12px rgba(0, 0, 0, .35);
+}
+
+.chipBlack {
+  background: #111316;
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .28), 0 4px 12px rgba(0, 0, 0, .35);
+}
+
+/* board number over the fact, right-aligned */
+.meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 12px;
+  min-width: 0;
+  max-width: 640px;
+  padding: 0 48px 0 16px;
+  animation: rise .5s cubic-bezier(.23, 1, .32, 1) .32s both;
+}
+
+.board {
+  margin-right: -.22em;
+  color: var(--gold);
+  font-family: var(--font-num);
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1;
+  letter-spacing: .22em;
+  white-space: nowrap;
+  text-box: trim-both cap alphabetic;
+}
+
+.fact {
+  max-width: 100%;
+  color: var(--tone);
+  font-family: var(--font-num);
+  font-weight: 800;
+  font-size: 40px;
+  line-height: 1.1;
+  letter-spacing: .005em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: 0 0 28px var(--wash);
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateX(26px); filter: blur(6px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+
+/* time on air, draining along the bottom */
+.drain {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--tone);
+  box-shadow: 0 0 10px var(--tone);
+  opacity: .9;
+  transform-origin: left;
+  animation: drain var(--ms, 5200ms) linear both;
+}
+
+@keyframes drain {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .banner { clip-path: none; animation: fadeIn .3s ease-out both; }
+  .banner.out { animation: fadeOut .38s ease-in both; }
+  .edge { display: none; }
+  .slab, .slab::after, .who, .meta { animation: none; }
+  .slab::after { opacity: 0; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes fadeOut { from { opacity: 1; } to { opacity: 0; } }
+}

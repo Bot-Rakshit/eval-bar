@@ -1,0 +1,202 @@
+.wrap {
+  position: relative;
+  padding: 2px 18px 0;
+}
+
+.rows {
+  position: relative;
+  list-style: none;
+}
+
+/* each row sits at its rank's offset; a change of rank glides it there */
+.row {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  border-radius: 8px;
+  transition:
+    transform .9s cubic-bezier(.65, 0, .35, 1),
+    background-color .45s ease,
+    box-shadow .45s ease;
+  will-change: transform;
+}
+
+/* a climbing row rides over the rows it overtakes instead of ghosting through them */
+.lift {
+  z-index: 2;
+  background-color: rgba(9, 27, 47, .96);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, .4);
+  transition:
+    transform .9s cubic-bezier(.65, 0, .35, 1),
+    background-color .15s ease,
+    box-shadow .15s ease;
+}
+
+/* gold wash while a row is climbing */
+.row::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, rgba(201, 162, 77, .16), rgba(201, 162, 77, 0) 72%);
+  opacity: 0;
+  transition: opacity .9s ease;
+  pointer-events: none;
+}
+
+.climb::before {
+  opacity: 1;
+  transition-duration: .35s;
+}
+
+/* one gold pass across the row when it climbs */
+.sweep {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(100deg, transparent 35%, rgba(214, 180, 90, .34) 50%, transparent 65%) no-repeat;
+  background-size: 260% 100%;
+  animation: sweep 1.5s cubic-bezier(.4, 0, .2, 1) .1s forwards;
+}
+
+@keyframes sweep {
+  0% { opacity: 1; background-position: 115% 0; }
+  85% { opacity: 1; }
+  100% { opacity: 0; background-position: -15% 0; }
+}
+
+/* row content: cascades in when the view arms, snaps back out once hidden */
+.inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding: 0 14px;
+  opacity: 0;
+  transform: translateX(28px);
+  transition: opacity 0s linear .7s, transform 0s linear .7s;
+}
+
+.armed .inner {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity .5s ease var(--d, 0ms),
+    transform .7s cubic-bezier(.2, .7, .2, 1) var(--d, 0ms);
+}
+
+/* hairline separator */
+.inner::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 0;
+  height: 1px;
+  background: rgba(255, 255, 255, .06);
+}
+
+.last .inner::after {
+  display: none;
+}
+
+/* a name entering the top ten after the table first appeared */
+.fresh .inner {
+  animation: rowIn .6s cubic-bezier(.2, .7, .2, 1);
+}
+
+@keyframes rowIn {
+  from { opacity: 0; transform: translateX(28px); }
+  to { opacity: 1; transform: none; }
+}
+
+.rank {
+  flex: none;
+  width: 44px;
+  font-family: var(--font-num);
+  font-weight: 700;
+  font-size: 21px;
+  color: var(--dim);
+  font-variant-numeric: tabular-nums;
+  transition: color .6s;
+}
+
+.r1 .rank { color: var(--gold2); }
+.r2 .rank { color: #c9d2dc; }
+.r3 .rank { color: #d49a6a; }
+
+.fed {
+  flex: none;
+  width: 54px;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+.name {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 23px;
+  font-weight: 500;
+  letter-spacing: .2px;
+  color: #eef2f7;
+}
+
+/* featured pair: a thin gold marker and a firmer name */
+.featured .inner::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 22px;
+  bottom: 22px;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--gold);
+}
+
+.featured .name {
+  font-weight: 600;
+  color: #fff;
+}
+
+.move {
+  flex: none;
+  margin-left: 10px;
+  font-size: 12px;
+  opacity: 0;
+  transition: opacity .6s ease;
+}
+
+.moveOn { opacity: 1; }
+.up { color: #5fd08a; }
+.down { color: #b8625f; }
+
+.pts {
+  flex: none;
+  display: inline-block;
+  margin-left: auto;
+  padding-left: 14px;
+  font-family: var(--font-num);
+  font-weight: 800;
+  font-size: 28px;
+  letter-spacing: -.2px;
+  font-variant-numeric: tabular-nums;
+  color: #eef2f7;
+  transform-origin: right center;
+}
+
+.tick {
+  animation: tick .34s ease-out;
+}
+
+@keyframes tick {
+  0% { color: var(--gold2); transform: scale(1.14); }
+  100% { transform: scale(1); }
+}

@@ -1,0 +1,98 @@
+/* A player camera tile: 368 x 414. */
+.cam {
+  position: relative;
+  isolation: isolate;
+  flex: none;
+  width: 368px;
+  height: 414px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: radial-gradient(120% 90% at 50% 20%, #2a3d55 0%, #15263b 55%, #0a1626 100%);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, .45);
+  transition: box-shadow .6s cubic-bezier(.4, 0, .2, 1);
+}
+
+.active {
+  box-shadow: 0 20px 44px rgba(0, 0, 0, .45), 0 0 34px rgba(201, 162, 77, .25);
+}
+
+/* warm key light, a touch brighter on the side to move */
+.key {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(60% 40% at 70% 12%, rgba(255, 226, 170, .10), transparent 70%);
+  opacity: .7;
+  transition: opacity .6s ease;
+}
+
+.active .key {
+  opacity: 1;
+}
+
+.figure {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  display: block;
+  width: 320px;
+  height: 320px;
+  transform: translateX(-50%);
+  filter: blur(1.2px);
+  opacity: .9;
+}
+
+.vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(120% 100% at 50% 40%, transparent 50%, rgba(0, 0, 0, .5) 100%);
+}
+
+/* hairline frame; becomes the gold ring when active (drawn above the picture) */
+.frame {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .07);
+  transition: box-shadow .6s cubic-bezier(.4, 0, .2, 1);
+}
+
+.active .frame {
+  box-shadow: inset 0 0 0 2px var(--gold);
+}
+
+.edge {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--gold), rgba(201, 162, 77, 0));
+  opacity: 0;
+  transition: opacity .6s ease;
+}
+
+.active .edge {
+  opacity: 1;
+}
+
+/* which pieces this player has */
+.tab {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  width: 30px;
+  height: 6px;
+  border-radius: 3px;
+}
+
+.tabWhite {
+  background: var(--cream);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .4);
+}
+
+.tabBlack {
+  background: #0d0f12;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .35);
+}

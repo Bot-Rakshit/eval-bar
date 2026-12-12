@@ -1,0 +1,51 @@
+/* The bar along the bottom of the 1920 x 1080 stage: 1920 x 132. */
+.bar {
+  position: relative;
+  isolation: isolate;
+  width: 1920px;
+  height: 132px;
+  overflow: hidden;
+  color: #eef2f7;
+  font-family: var(--font-ui);
+  background:
+    radial-gradient(60% 120% at 50% 0%, rgba(231, 200, 115, .055), transparent 70%),
+    linear-gradient(180deg, #0a2240 0%, #061629 100%);
+  box-shadow: 0 -30px 60px rgba(0, 0, 0, .35);
+}
+
+/* a fine gold hairline, fading out at both ends; stays above the banners */
+.bar::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold2) 20%, var(--gold2) 80%, transparent);
+  opacity: .8;
+  pointer-events: none;
+}
+
+/* the status line: comes back softly as a banner wipes out ... */
+.status {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  transition:
+    opacity .5s cubic-bezier(.23, 1, .32, 1) .08s,
+    filter .5s cubic-bezier(.23, 1, .32, 1) .08s;
+}
+
+/* ... and fades and blurs out quickly under one wiping in */
+.taken .status {
+  opacity: 0;
+  filter: blur(6px);
+  transition:
+    opacity .28s cubic-bezier(.4, 0, 1, 1),
+    filter .28s cubic-bezier(.4, 0, 1, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .taken .status { filter: none; }
+}

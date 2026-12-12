@@ -1,0 +1,163 @@
+/* 2 x 3 boards. Each cell: names 17 + 7 + board 208 + 7 + bar 8 = 247px;
+   3 rows + 2 gaps of 14 = 769px, inside the panel's 804px content area. */
+.grid {
+  --bs: 208px;
+  display: grid;
+  grid-template-columns: repeat(2, var(--bs));
+  justify-content: center;
+  column-gap: 40px;
+  row-gap: 14px;
+  padding-top: 8px;
+}
+
+/* cells build in when the view arms and snap back out once hidden */
+.cell {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0s linear .7s, transform 0s linear .7s;
+}
+
+.armed .cell {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity .5s ease var(--d, 0ms),
+    transform .7s cubic-bezier(.23, 1, .32, 1) var(--d, 0ms);
+}
+
+/* surnames, White left and Black right */
+.names {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: 17px;
+  font-size: 13px;
+  line-height: 17px;
+  font-weight: 600;
+  color: #dfe7f0;
+}
+
+.side {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  transition: opacity .6s ease, color .6s ease;
+}
+
+.right {
+  justify-content: flex-end;
+}
+
+.nm {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.dot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.dotW {
+  background: var(--cream);
+}
+
+.dotB {
+  background: #0d0f12;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .45);
+}
+
+.won { color: var(--gold2); }
+.lost { opacity: .42; }
+
+/* the board */
+.boardBox {
+  position: relative;
+  width: var(--bs);
+  height: var(--bs);
+  border-radius: 5px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .35), 0 0 0 1px rgba(255, 255, 255, .06);
+  transition: box-shadow .7s ease;
+}
+
+/* the sharpest live game */
+.sharp {
+  box-shadow:
+    0 10px 24px rgba(0, 0, 0, .35),
+    0 0 0 2px rgba(231, 200, 115, .7),
+    0 0 22px rgba(201, 162, 77, .24);
+}
+
+.board {
+  width: 100%;
+  height: 100%;
+  border-radius: 5px;
+  overflow: hidden;
+  transition: opacity .8s ease, filter .8s ease;
+}
+
+.done .board {
+  opacity: .5;
+  filter: saturate(.6);
+}
+
+.chip {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  padding: 6px 14px;
+  border-radius: 7px;
+  background: var(--gold);
+  color: #1a1305;
+  font-family: var(--font-num);
+  font-weight: 800;
+  font-size: 20px;
+  letter-spacing: .5px;
+  line-height: 1.1;
+  white-space: nowrap;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, .45);
+  animation: chipIn .5s cubic-bezier(.23, 1, .32, 1) both;
+}
+
+.draw {
+  background: #7d8794;
+  color: #fff;
+}
+
+@keyframes chipIn {
+  from { opacity: 0; transform: translate(-50%, -50%) scale(.8); }
+  to { opacity: 1; transform: translate(-50%, -50%); }
+}
+
+/* thin win bar: White, draw, Black */
+.bar {
+  display: flex;
+  height: 8px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #0d0f12;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .12);
+  transition: opacity .8s ease;
+}
+
+.bar > div {
+  min-width: 0;
+  transition: flex-basis 1s cubic-bezier(.4, 0, .2, 1);
+}
+
+.bw { background: var(--cream); }
+.bd { background: #7d8794; }
+.bb { background: #0d0f12; }
+
+.done .bar { opacity: .4; }

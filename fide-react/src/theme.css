@@ -1,0 +1,41 @@
+:root {
+  --navy: #071a30;
+  --ink: #0b1f33;
+  --gold: #c9a24d;
+  --gold2: #e7c873;
+  --cream: #f2efe8;
+  --muted: #8ea3bb;
+  --dim: #6f86a1;
+  --panel: linear-gradient(180deg, rgba(8, 26, 46, .82), rgba(6, 20, 36, .82));
+  --red: #ff5a5f;
+  --amber: #f5a524;
+  --font-ui: 'Outfit', sans-serif;
+  --font-num: 'Sora', sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+}
+
+body {
+  background: #050f1c;
+  color: #eef2f7;
+  font-family: var(--font-ui);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+@keyframes pp {
+  50% { opacity: .35; }
+}

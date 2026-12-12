@@ -1,0 +1,200 @@
+/* A player's name bar above (Black) or below (White) the board: 788 x 46. */
+.bar {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  width: 788px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 18px 0 0;
+  border-radius: 10px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, .045);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06);
+  color: #eef2f7;
+  font-family: var(--font-ui);
+  transition: box-shadow .5s cubic-bezier(.4, 0, .2, 1);
+}
+
+/* gold wash for the side to move — on its own layer so it can fade */
+.bar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, rgba(201, 162, 77, .20), rgba(201, 162, 77, .04) 60%, rgba(201, 162, 77, 0));
+  opacity: 0;
+  transition: opacity .5s cubic-bezier(.4, 0, .2, 1);
+}
+
+.active {
+  box-shadow: inset 0 0 0 1px rgba(201, 162, 77, .45);
+}
+
+.active::before {
+  opacity: 1;
+}
+
+/* colour edge: which pieces this player has */
+.edge {
+  flex: none;
+  align-self: stretch;
+  width: 8px;
+  margin-right: 6px;
+}
+
+.white .edge {
+  background: var(--cream);
+  box-shadow: inset -1px 0 0 rgba(0, 0, 0, .18);
+}
+
+.black .edge {
+  background: #0d0f12;
+  box-shadow: inset -1px 0 0 rgba(255, 255, 255, .14);
+}
+
+.name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-num);
+  font-weight: 800;
+  font-size: 28px;
+  line-height: 1;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+}
+
+.fed {
+  flex: none;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.rating {
+  flex: none;
+  font-family: var(--font-num);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+/* side-to-move dot */
+.dot {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 12px var(--gold);
+  opacity: 0;
+  transform: scale(.4);
+  transition: opacity .4s ease, transform .4s cubic-bezier(.23, 1, .32, 1);
+}
+
+.active .dot {
+  opacity: 1;
+  transform: none;
+  animation: dotPulse 1.6s ease-in-out infinite;
+}
+
+@keyframes dotPulse {
+  50% { opacity: .35; }
+}
+
+/* right side: story tag, then the win figure */
+.right {
+  flex: none;
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.tag {
+  font-family: var(--font-num);
+  font-weight: 800;
+  font-size: 13px;
+  line-height: 1;
+  letter-spacing: 2.5px;
+  white-space: nowrap;
+  /* right padding trimmed by the trailing letter-spacing so the word sits centred */
+  padding: 7px 8px 7px 10.5px;
+  border-radius: 6px;
+  animation: tagIn .45s cubic-bezier(.23, 1, .32, 1) backwards;
+  transition: opacity .3s ease, transform .3s ease;
+}
+
+.tagOff {
+  opacity: 0;
+  transform: translateX(8px);
+  animation: none;
+}
+
+@keyframes tagIn {
+  from {
+    opacity: 0;
+    transform: translateX(12px);
+    filter: blur(4px);
+  }
+}
+
+.blunder {
+  background: var(--red);
+  color: #fff;
+}
+
+.turnaround {
+  background: var(--gold);
+  color: #1a1305;
+}
+
+.sharp {
+  background: var(--amber);
+  color: #1b1206;
+}
+
+.winning {
+  background: #2fb56a;
+  color: #06160d;
+}
+
+.pct {
+  min-width: 72px;
+  text-align: right;
+  font-family: var(--font-num);
+  font-weight: 800;
+  font-size: 30px;
+  line-height: 1;
+  letter-spacing: -.3px;
+  font-variant-numeric: tabular-nums;
+  color: #eef2f7;
+  transition: color .5s ease, text-shadow .5s ease;
+}
+
+.pct small {
+  margin-left: 2px;
+  font-size: .5em;
+  font-weight: 700;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+
+.lead .pct {
+  color: var(--gold2);
+  text-shadow: 0 0 18px rgba(231, 200, 115, .28);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .active .dot { animation: none; }
+  .tag { animation: none; }
+}

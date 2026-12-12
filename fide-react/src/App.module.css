@@ -1,0 +1,106 @@
+/* ---------- stage: 1920×1080, letterboxed in the window ---------- */
+.viewport {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: #02070e;
+}
+
+.stage {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  overflow: hidden;
+  font-family: var(--font-ui);
+  color: #eef2f7;
+  background: radial-gradient(1100px 760px at 44% 46%, #123257 0%, var(--ink) 52%, #050f1c 100%);
+}
+
+/* faint studio grid, strongest behind the board */
+.stage::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, .018) 1px, transparent 1px) 0 0 / 80px 80px,
+    linear-gradient(rgba(255, 255, 255, .018) 1px, transparent 1px) 0 0 / 80px 80px;
+  -webkit-mask-image: radial-gradient(900px 600px at 40% 45%, #000, transparent);
+  mask-image: radial-gradient(900px 600px at 40% 45%, #000, transparent);
+}
+
+/* vignette */
+.stage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(150% 130% at 50% 40%, transparent 68%, rgba(0, 0, 0, .26) 100%);
+  z-index: 10;
+}
+
+/* ---------- layout, in stage pixels (same coordinates as broadcast.html) ---------- */
+.slot {
+  position: absolute;
+}
+
+.camTop {
+  left: 52px;
+  top: 58px;
+  width: 368px;
+  height: 414px;
+}
+
+.camBot {
+  left: 52px;
+  top: 500px;
+  width: 368px;
+  height: 414px;
+}
+
+.nameTop {
+  left: 448px;
+  top: 54px;
+  width: 788px;
+  height: 46px;
+}
+
+.nameBot {
+  left: 448px;
+  top: 872px;
+  width: 788px;
+  height: 46px;
+}
+
+.strip {
+  left: 444px;
+  top: 110px;
+  width: 34px;
+  height: 752px;
+}
+
+.board {
+  left: 484px;
+  top: 110px;
+  width: 752px;
+  height: 752px;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, .45);
+}
+
+.panel {
+  left: 1300px;
+  top: 58px;
+  width: 564px;
+  height: 856px;
+}
+
+.bottom {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 132px;
+  z-index: 5;
+}

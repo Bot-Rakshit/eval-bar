@@ -1,0 +1,162 @@
+.wrap {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 10px 34px 36px;
+}
+
+/* every block builds in when the view arms and snaps back out once hidden */
+.wrap > * {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0s linear .7s, transform 0s linear .7s;
+}
+
+.armed > * {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity .55s ease var(--d, 0ms),
+    transform .8s cubic-bezier(.23, 1, .32, 1) var(--d, 0ms);
+}
+
+.label {
+  margin-top: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.rule {
+  flex: none;
+  height: 1px;
+  background: rgba(255, 255, 255, .07);
+}
+
+/* decisive games */
+.hero {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.ring {
+  flex: none;
+  display: block;
+}
+
+.track {
+  fill: none;
+  stroke: rgba(255, 255, 255, .07);
+  stroke-width: 14;
+}
+
+.arc {
+  fill: none;
+  stroke-width: 14;
+  stroke-linecap: round;
+  opacity: 0;
+  filter: drop-shadow(0 0 6px rgba(231, 200, 115, .28));
+  transition: stroke-dashoffset 0s linear .7s, opacity 0s linear .7s;
+}
+
+.armed .arc {
+  opacity: 1;
+  transition:
+    stroke-dashoffset 1.6s cubic-bezier(.23, 1, .32, 1) .25s,
+    opacity .2s ease .25s;
+}
+
+.hugeNum {
+  font-family: var(--font-num);
+  font-weight: 800;
+  font-size: 66px;
+  line-height: 1;
+  letter-spacing: -.5px;
+  font-variant-numeric: tabular-nums;
+  color: #eef2f7;
+}
+
+.hugeNum small {
+  margin-left: 3px;
+  font-size: .46em;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+/* score with White vs Black */
+.split {
+  display: flex;
+  height: 46px;
+  border-radius: 9px;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .14);
+}
+
+.split > div {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  font-family: var(--font-num);
+  font-weight: 800;
+  font-size: 19px;
+  font-variant-numeric: tabular-nums;
+  transition: flex-basis 0s linear .7s;
+}
+
+.armed .split > div {
+  transition: flex-basis 1.2s cubic-bezier(.23, 1, .32, 1) .35s;
+}
+
+.split span {
+  opacity: 0;
+  transition: opacity 0s linear .7s;
+}
+
+.armed .split span {
+  opacity: 1;
+  transition: opacity .45s ease 1.1s;
+}
+
+.w {
+  background: var(--cream);
+  color: var(--ink);
+}
+
+.b {
+  background: #0d0f12;
+  color: var(--cream);
+}
+
+/* the four figures */
+.cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.card {
+  padding: 24px 24px 22px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .035);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06);
+}
+
+.big {
+  font-family: var(--font-num);
+  font-weight: 800;
+  font-size: 52px;
+  line-height: 1;
+  letter-spacing: -.5px;
+  font-variant-numeric: tabular-nums;
+  color: #eef2f7;
+}
+
+.card .label {
+  font-size: 13px;
+}

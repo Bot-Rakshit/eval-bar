@@ -1,0 +1,111 @@
+/* The bottom bar's single switching line: [LABEL]  Big story text ........ figure */
+.root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.line {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 0 56px;
+}
+
+.label {
+  flex: none;
+  padding: 9px 11px 9px 14px; /* right side trims the trailing tracking */
+  border-radius: 7px;
+  background: rgba(201, 162, 77, .07);
+  box-shadow: inset 0 0 0 1.5px rgba(201, 162, 77, .6);
+  color: var(--gold);
+  font-family: var(--font-num);
+  font-weight: 800;
+  font-size: 14px;
+  line-height: 1;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-box: trim-both cap alphabetic;
+}
+
+.text {
+  flex: 0 1 auto;
+  min-width: 0;
+  font-family: var(--font-num);
+  font-weight: 800;
+  font-size: 40px;
+  line-height: 1.2;
+  letter-spacing: .005em;
+  color: #eef2f7;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, .25);
+}
+
+/* connectors: quiet so the names carry the line */
+.dash {
+  color: var(--muted);
+  font-weight: 300;
+}
+
+.word {
+  margin-right: -.18em;
+  color: var(--muted);
+  font-size: .5em;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  vertical-align: .34em; /* centred on the cap height of the names */
+  text-shadow: none;
+}
+
+.right {
+  flex: none;
+  margin-left: auto;
+  padding-left: 24px;
+  color: var(--gold2);
+  font-family: var(--font-num);
+  font-weight: 800;
+  font-size: 40px;
+  line-height: 1.2;
+  letter-spacing: .005em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  text-shadow: 0 0 28px rgba(231, 200, 115, .22);
+}
+
+/* in: rise and sharpen, label -> text -> figure */
+.in > * {
+  animation: enter .62s cubic-bezier(.23, 1, .32, 1) both;
+}
+.in > :nth-child(1) { animation-delay: .17s; }
+.in > :nth-child(2) { animation-delay: .23s; }
+.in > :nth-child(3) { animation-delay: .29s; }
+
+/* out: a short flick upward, same order */
+.out > * {
+  animation: leave .24s cubic-bezier(.7, 0, .84, 0) both;
+}
+.out > :nth-child(2) { animation-delay: .02s; }
+.out > :nth-child(3) { animation-delay: .04s; }
+
+@keyframes enter {
+  from { opacity: 0; transform: translateY(22px); filter: blur(6px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+
+@keyframes leave {
+  from { opacity: 1; transform: none; filter: none; }
+  to { opacity: 0; transform: translateY(-16px); filter: blur(6px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .in > *, .out > * { animation-name: fade; }
+  .out > * { animation-direction: reverse; }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+}
