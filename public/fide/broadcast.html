@@ -55,9 +55,9 @@ html,body{background:#0f0f10;color:#f1f1f1;font-family:Outfit,system-ui,sans-ser
 .cam .ct.w{background:#f4f1ea}.cam .ct.b{background:#0d0f12;box-shadow:0 0 0 1px rgba(255,255,255,.35)}
 .cam .edge{position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#c9a24d,rgba(201,162,77,0))}
 /* board */
-.boardwrap{position:absolute;left:484px;top:110px;width:752px;height:752px;padding:16px;border-radius:12px;
- background:linear-gradient(160deg,#1a2f47,#0f2136);box-shadow:0 30px 60px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.06)}
-#board{position:relative;width:720px;height:720px;border-radius:4px;overflow:hidden}
+.boardwrap{position:absolute;left:484px;top:110px;width:752px;height:752px;padding:0;border-radius:6px;overflow:hidden;
+ box-shadow:0 30px 60px rgba(0,0,0,.45)}
+#board{position:relative;width:752px;height:752px;overflow:hidden}
 .sq{position:relative;display:grid;place-items:center}
 .sq.l{background:#e6dcc8}.sq.d{background:#9c8467}
 .sq.hl::before{content:"";position:absolute;inset:0;background:rgba(214,178,74,.48)}
@@ -362,7 +362,7 @@ function drawFen(fen, mv) {
 (function mountChessiro() {
   const el = document.getElementById('board');
   el.innerHTML = '';
-  ChessiroBoard.create(el, { fen: (CBpending && CBpending[0]) || 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1', showNotation: false, moveAnimation: 'elegant' })
+  ChessiroBoard.create(el, { fen: (CBpending && CBpending[0]) || 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1', showNotation: false, showMargin: false, moveAnimation: 'elegant' })
     .then(h => { CB = h; if (CBpending) h.set(CBpending[0], CBpending[1]); });
 })();
 // --- win chances (model as specified)
