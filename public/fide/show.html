@@ -758,13 +758,13 @@ const HOLD=Q.has('hold');
 const MAIN_MS=HOLD?1e9:+(Q.get('m')||48000);
 const mainEl=$('#s-main');
 function progress(ms){prog.getAnimations().forEach(a=>a.cancel());anim(prog,[{width:'0%'},{width:'100%'}],{duration:ms,easing:'linear'});}
-async function playFS(idx,from){const step=SEQ[idx],sc=S[step.s],el=$(sc.el);const tok=++token;onMain=false;
+async function playFS(idx,from){const step=SEQ[idx],sc=S[step.s],el=$(sc.el);const tok=++token;onMain=false;window.__scene&&window.__scene(step.s,sc.dur);
   try{sc.prep();}catch(e){console.warn('prep',step.s,e&&e.message);}
   const tp=transition(from,el,from?step.out:'cut');
   setTimeout(()=>{if(alive(tok))safe(()=>sc.run(tok));},from?(step.out==='wipe'?560:250):0);
   setTimeout(()=>{if(alive(tok))settle(el);},from?2600:1600);
   await tp;progress(sc.dur);await sleep(HOLD?1e9:sc.dur);return el;}
-async function goMain(from,kind){++token;onMain=false;await transition(from,mainEl,from?kind:'cut');onMain=true;
+async function goMain(from,kind){++token;onMain=false;window.__scene&&window.__scene('main',MAIN_MS);await transition(from,mainEl,from?kind:'cut');onMain=true;
   setTimeout(()=>settle(mainEl),1200);pump();progress(MAIN_MS);await sleep(MAIN_MS);}
 async function director(){
   const raw=Q.get('s');let start=-1;
@@ -784,6 +784,57 @@ async function director(){
   ALLG.forEach((g,i)=>{const fen=g.feat?ff(FP):g.d.f[g.ply];jobs.push(mk('mg'+i,fen).then(h=>B['mg'+i]=h));jobs.push(mk('cb'+i,fen).then(h=>B['cb'+i]=h));});
   await Promise.all(jobs);renderStand();renderTiles();renderGrid();drawNames();drawClocks();director();
 })();
+})();
+</script>
+
+<style>
+/* presenter timeline — page chrome, not part of the broadcast; hides when the mouse is still */
+#tl{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:9999;display:flex;gap:6px;padding:10px;border-radius:14px;
+ background:rgba(5,15,28,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 12px 40px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.08);
+ font-family:Outfit,system-ui,sans-serif;transition:opacity .35s,transform .35s}
+#tl.idle{opacity:0;transform:translateX(-50%) translateY(14px);pointer-events:none}
+#tl button{position:relative;overflow:hidden;border:0;cursor:pointer;min-width:104px;height:44px;padding:0 14px;border-radius:9px;
+ background:rgba(255,255,255,.06);color:#c9d6e5;font:600 14px/1 Outfit,system-ui,sans-serif;letter-spacing:.3px;transition:background .2s,color .2s}
+#tl button:hover{background:rgba(255,255,255,.13);color:#fff}
+#tl button.on{background:rgba(201,162,77,.22);color:#f4e3b4;box-shadow:inset 0 0 0 1px rgba(201,162,77,.6)}
+#tl button i{position:absolute;left:0;bottom:0;height:3px;width:0;background:#e7c873}
+#tl .sep{width:1px;margin:6px 4px;background:rgba(255,255,255,.12)}
+#tl .pin.on{background:rgba(201,162,77,.22);color:#f4e3b4}
+#fadeOut{position:fixed;inset:0;background:#050f1c;opacity:0;pointer-events:none;z-index:9998;transition:opacity .25s}
+#fadeOut.on{opacity:1}
+</style>
+<div id="fadeOut"></div>
+<div id="tl"></div>
+<script>
+(function(){
+  const SCENES=[['main','Main'],['all','All boards'],['match','Matchup'],['spot','Spotlight'],['mtm','Momentum'],['crowd','Crowd'],['stand','Standings'],['race','Race']];
+  const q=new URLSearchParams(location.search), tl=document.getElementById('tl');
+  tl.innerHTML=SCENES.map(([k,l],i)=>'<button data-i="'+i+'" data-k="'+k+'">'+l+'<i></i></button>').join('')
+    +'<span class="sep"></span><button class="pin'+(q.has('hold')?' on':'')+'" title="Stay on this scene">Hold</button>';
+  function go(i,hold){
+    const n=new URLSearchParams(location.search);n.set('s',i);
+    if(hold)n.set('hold','');else n.delete('hold');
+    document.getElementById('fadeOut').classList.add('on');
+    setTimeout(()=>location.replace(location.pathname+'?'+n.toString().replace(/hold=(&|$)/,'hold$1')),220);
+  }
+  let cur=q.has('s')?+q.get('s')||0:0;
+  tl.querySelectorAll('button[data-i]').forEach(b=>b.onclick=()=>go(+b.dataset.i,q.has('hold')));
+  tl.querySelector('.pin').onclick=()=>go(cur,!q.has('hold'));
+  // highlight + progress for the scene on air
+  window.__scene=(key,ms)=>{
+    cur=SCENES.findIndex(s=>s[0]===key);
+    tl.querySelectorAll('button[data-i]').forEach(b=>{
+      const on=b.dataset.k===key;b.classList.toggle('on',on);
+      const bar=b.querySelector('i');bar.getAnimations().forEach(a=>a.cancel());bar.style.width='0';
+      if(on&&!q.has('hold')&&ms<1e8)bar.animate([{width:'0%'},{width:'100%'}],{duration:ms,easing:'linear',fill:'forwards'});
+      if(on&&q.has('hold'))bar.style.width='100%';
+    });
+  };
+  // hide when the mouse is still
+  let t;const wake=()=>{tl.classList.remove('idle');clearTimeout(t);t=setTimeout(()=>tl.classList.add('idle'),2500);};
+  addEventListener('mousemove',wake);addEventListener('keydown',e=>{
+    const k=+e.key;if(k>=1&&k<=8)go(k-1,q.has('hold'));wake();});
+  wake();
 })();
 </script>
 </body>
