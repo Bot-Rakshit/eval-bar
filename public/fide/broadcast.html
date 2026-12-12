@@ -268,6 +268,38 @@ html,body{background:#0f0f10;color:#f1f1f1;font-family:Outfit,system-ui,sans-ser
 .bar{border-top:0;box-shadow:0 -30px 60px rgba(0,0,0,.35)}
 .bar::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,#e7c873 20%,#e7c873 80%,transparent);opacity:.8}
 .tile .tb .lv{width:8px;height:8px;box-shadow:0 0 10px #c9a24d}
+/* ===== declutter: one switching status line, a switching right panel ===== */
+.pill{display:none!important}
+.round{display:none}
+.status{flex:1;display:flex;align-items:center;gap:30px;padding:0 56px;overflow:hidden}
+.status .sk{flex:none;font-family:Sora;font-weight:800;font-size:15px;letter-spacing:3px;color:#c9a24d;padding:9px 14px;border-radius:7px;box-shadow:inset 0 0 0 1.5px rgba(201,162,77,.6)}
+.status .st{font-family:Sora;font-weight:800;font-size:40px;letter-spacing:.4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.status .st em{font-style:normal;color:#8ea3bb;font-weight:600}
+.status .sr{margin-left:auto;flex:none;font-family:Sora;font-weight:800;font-size:40px;color:#e7c873;font-variant-numeric:tabular-nums}
+.status.swap .sk,.status.swap .st,.status.swap .sr{animation:sw .6s cubic-bezier(.23,1,.32,1) both}
+.status{transition:opacity .3s,filter .3s}.bar.taken .status{opacity:0;filter:blur(4px)}
+.status.swap .st{animation-delay:.06s}.status.swap .sr{animation-delay:.12s}
+@keyframes sw{from{opacity:0;transform:translateY(22px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+/* right panel: slimmer, switches between standings and tournament stats */
+.stand{left:1300px;width:564px;transition:opacity .6s,transform .6s cubic-bezier(.23,1,.32,1)}
+.stand.away{opacity:0;transform:translateX(30px);pointer-events:none}
+.tstats{position:absolute;left:1300px;top:58px;width:564px;height:856px;border-radius:14px;padding:30px 34px;box-sizing:border-box;
+ background:linear-gradient(180deg,rgba(8,26,46,.82),rgba(6,20,36,.82));box-shadow:0 18px 40px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.06);
+ display:flex;flex-direction:column;gap:26px;transition:opacity .6s,transform .6s cubic-bezier(.23,1,.32,1)}
+.tstats.away{opacity:0;transform:translateX(30px);pointer-events:none}
+.tstats .h{font-family:Sora;font-size:15px;font-weight:700;letter-spacing:3.5px;text-transform:uppercase;color:#c9a24d}
+.tstats .blk{display:flex;align-items:center;gap:26px}
+.tstats .ring{width:150px;height:150px;flex:none}
+.tstats .ring circle{fill:none;stroke-width:16}
+.tstats .ring .bg{stroke:rgba(255,255,255,.08)}
+.tstats .ring .fg{stroke:#e7c873;stroke-linecap:round;transition:stroke-dashoffset 1.4s cubic-bezier(.23,1,.32,1)}
+.tstats .big{font-family:Sora;font-weight:800;font-size:54px;line-height:1;font-variant-numeric:tabular-nums}
+.tstats .lb{font-size:17px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#8ea3bb;margin-top:8px}
+.tstats .split{height:44px;border-radius:9px;overflow:hidden;display:flex;box-shadow:0 0 0 1px rgba(255,255,255,.14)}
+.tstats .split div{display:grid;place-items:center;font-family:Sora;font-weight:800;font-size:20px;transition:flex-basis 1.2s cubic-bezier(.23,1,.32,1)}
+.tstats .split .w{background:#f2efe8;color:#0b1f33}.tstats .split .b{background:#0d0f12;color:#f2efe8}
+.tstats .duo{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.tstats .card{padding:20px 22px;border-radius:12px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
 </style>
 </head>
 <body>
@@ -294,6 +326,14 @@ html,body{background:#0f0f10;color:#f1f1f1;font-family:Outfit,system-ui,sans-ser
     <div class="nbar top" id="nbTop"><span class="chip b"></span><span class="nm">NAKAMURA</span><span class="fd">USA</span><span class="el">2804</span><i class="tm"></i></div>
     <div class="vwc" id="segs"><div class="seg b" id="sb"><span></span></div><div class="seg d" id="sd"><span></span></div><div class="seg w" id="sw"><span></span></div><div class="flash" id="flash"></div></div>
     <div class="nbar bot" id="nbBot"><span class="chip w"></span><span class="nm">CARLSEN</span><span class="fd">NOR</span><span class="el">2831</span><i class="tm"></i><div class="pill off" id="intel"><div class="tag" id="tag"></div><div class="msg" id="msg"></div></div></div>
+    <div class="tstats away" id="tstats">
+     <div class="h">Tournament</div>
+     <div class="blk"><svg class="ring" viewBox="0 0 150 150"><circle class="bg" cx="75" cy="75" r="62"/><circle class="fg" id="ringFg" cx="75" cy="75" r="62" transform="rotate(-90 75 75)"/></svg>
+      <div><div class="big" id="decPct">0%</div><div class="lb">Decisive games</div></div></div>
+     <div><div class="split"><div class="w" id="spW" style="flex-basis:50%">50%</div><div class="b" id="spB" style="flex-basis:50%">50%</div></div><div class="lb">Score with White · Black</div></div>
+     <div class="duo"><div class="card"><div class="big">41</div><div class="lb">Avg moves</div></div><div class="card"><div class="big">112</div><div class="lb">Longest game</div></div></div>
+     <div class="duo"><div class="card"><div class="big">23</div><div class="lb">Upsets</div></div><div class="card"><div class="big">7</div><div class="lb">Under 25 moves</div></div></div>
+    </div>
     <div class="stand">
      <div class="st-h"><div class="t">Standings</div></div><div class="shim" id="shim"></div>
      <div class="rows" id="rows"></div>
@@ -301,6 +341,7 @@ html,body{background:#0f0f10;color:#f1f1f1;font-family:Outfit,system-ui,sans-ser
     <div class="bar" id="bar">
      <div class="mb" id="mb"><div class="slab"><b id="mbTag"></b></div><div class="who" id="mbWho"></div><div class="meta"><span class="bd" id="mbBd"></span><span class="fact" id="mbFact"></span></div><div class="drain"></div></div>
      <div class="round"><div class="tiles" id="tiles"></div></div>
+     <div class="status" id="status"><span class="sk" id="sk"></span><span class="st" id="st"></span><span class="sr" id="sr"></span></div>
     </div>
    </div>
   </div>
@@ -536,6 +577,40 @@ function resetStandings(){
   void rowsEl.offsetWidth;ST.forEach(x=>x.el.style.transition='');initRound();
 }
 initRound();
+
+// --- the bottom bar: one status line that switches
+function lean(ev,w,k){const p=wdl(ev);return p[0]-p[2]>=30?w+' pressing':p[2]-p[0]>=30?k+' pressing':'level';}
+function statusItems(){
+  const items=[];const fe=EVALS[Math.max(0,ply-1)],fp=wdl(fe);
+  items.push(['BOARD 1',WN.toUpperCase()+' <em>–</em> '+BN.toUpperCase(),fp[0]-fp[2]>=30?WN+' ahead':fp[2]-fp[0]>=30?BN+' ahead':'level']);
+  BOARDS.forEach(o=>{
+    const W=o.full[0],K=o.full[1];
+    if(o.done){
+      if(o.res==='½–½')items.push(['BOARD '+o.b,W+' <em>–</em> '+K,'½–½']);
+      else items.push(['BOARD '+o.b,(o.res==='1–0'?W.toUpperCase()+' <em>beats</em> '+K:K.toUpperCase()+' <em>beats</em> '+W),o.res]);
+    } else items.push(['BOARD '+o.b,W+' <em>–</em> '+K,lean(o.ev,W,K)]);
+  });
+  const L=ST[0];items.push(['LEADER',L.name.toUpperCase(),L.pts.toFixed(1)]);
+  return items;
+}
+var stI=0;const stEl=document.getElementById('status');
+function nextStatus(){
+  const items=statusItems();const it=items[stI%items.length];stI++;
+  document.getElementById('sk').textContent=it[0];document.getElementById('st').innerHTML=it[1];document.getElementById('sr').textContent=it[2];
+  stEl.classList.remove('swap');void stEl.offsetWidth;stEl.classList.add('swap');
+}
+nextStatus();setInterval(nextStatus,5000);
+// --- right panel: standings, then tournament stats
+const tsEl=document.getElementById('tstats'),stdEl=document.querySelector('.stand');
+function showStats(on){
+  tsEl.classList.toggle('away',!on);stdEl.classList.toggle('away',on);
+  const C=2*Math.PI*62,ring=document.getElementById('ringFg');ring.style.strokeDasharray=C;
+  ring.style.strokeDashoffset=on?C*(1-0.62):C;
+  document.getElementById('decPct').textContent=on?'62%':'0%';
+  document.getElementById('spW').style.flexBasis=on?'54%':'50%';document.getElementById('spW').textContent=on?'54%':'';
+  document.getElementById('spB').style.flexBasis=on?'46%':'50%';document.getElementById('spB').textContent=on?'46%':'';
+}
+showStats(false);let statsOn=false;setInterval(()=>{statsOn=!statsOn;showStats(statsOn);},12000);
 
 // --- moment banners: one at a time, queued, wiping over the board strip
 var TONES={BLUNDER:['#ff5a5f','rgba(255,90,95,.2)'],TURNAROUND:['#e7c873','rgba(231,200,115,.18)'],WIN:['#e7c873','rgba(231,200,115,.16)'],
