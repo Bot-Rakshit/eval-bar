@@ -300,6 +300,11 @@ html,body{background:#0f0f10;color:#f1f1f1;font-family:Outfit,system-ui,sans-ser
 .tstats .split .w{background:#f2efe8;color:#0b1f33}.tstats .split .b{background:#0d0f12;color:#f2efe8}
 .tstats .duo{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .tstats .card{padding:20px 22px;border-radius:12px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+/* ===== win chances: no numbers in the strip; each player's figure in their own bar ===== */
+.vwc .seg span{display:none!important}
+.nbar .wp{margin-left:auto;font-family:Sora;font-weight:800;font-size:30px;line-height:1;font-variant-numeric:tabular-nums;color:#eef2f7;transition:color .5s}
+.nbar .wp small{font-size:.5em;font-weight:700;color:#8ea3bb;margin-left:2px}
+.nbar.lead .wp{color:#e7c873}
 </style>
 </head>
 <body>
@@ -323,9 +328,9 @@ html,body{background:#0f0f10;color:#f1f1f1;font-family:Outfit,system-ui,sans-ser
      <div class="edge"></div><span class="ct w"></span>
     </div>
     <div class="boardwrap"><div id="board"></div></div>
-    <div class="nbar top" id="nbTop"><span class="chip b"></span><span class="nm">NAKAMURA</span><span class="fd">USA</span><span class="el">2804</span><i class="tm"></i></div>
+    <div class="nbar top" id="nbTop"><span class="chip b"></span><span class="nm">NAKAMURA</span><span class="fd">USA</span><span class="el">2804</span><i class="tm"></i><span class="wp" id="wpB"></span></div>
     <div class="vwc" id="segs"><div class="seg b" id="sb"><span></span></div><div class="seg d" id="sd"><span></span></div><div class="seg w" id="sw"><span></span></div><div class="flash" id="flash"></div></div>
-    <div class="nbar bot" id="nbBot"><span class="chip w"></span><span class="nm">CARLSEN</span><span class="fd">NOR</span><span class="el">2831</span><i class="tm"></i><div class="pill off" id="intel"><div class="tag" id="tag"></div><div class="msg" id="msg"></div></div></div>
+    <div class="nbar bot" id="nbBot"><span class="chip w"></span><span class="nm">CARLSEN</span><span class="fd">NOR</span><span class="el">2831</span><i class="tm"></i><span class="wp" id="wpW"></span><div class="pill off" id="intel"><div class="tag" id="tag"></div><div class="msg" id="msg"></div></div></div>
     <div class="tstats away" id="tstats">
      <div class="h">Tournament</div>
      <div class="blk"><svg class="ring" viewBox="0 0 150 150"><circle class="bg" cx="75" cy="75" r="62"/><circle class="fg" id="ringFg" cx="75" cy="75" r="62" transform="rotate(-90 75 75)"/></svg>
@@ -418,7 +423,14 @@ function wdl(e){
   return fl;
 }
 const sw=document.getElementById('sw'),sd=document.getElementById('sd'),sb=document.getElementById('sb');
+function setFigures(p){
+  const W=document.getElementById('wpW'),B=document.getElementById('wpB');
+  if(W)W.innerHTML=p[0]+'<small>%</small>';if(B)B.innerHTML=p[2]+'<small>%</small>';
+  document.getElementById('nbBot').classList.toggle('lead',p[0]>p[2]+10);
+  document.getElementById('nbTop').classList.toggle('lead',p[2]>p[0]+10);
+}
 function setBar(p){
+  setFigures(p);
   [[sw,p[0]],[sd,p[1]],[sb,p[2]]].forEach(([el,v])=>{
     el.style.flexBasis=v+'%';el.firstChild.textContent=v;el.firstChild.style.opacity=v>=7?1:0;
   });
