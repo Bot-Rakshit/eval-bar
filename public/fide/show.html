@@ -358,6 +358,18 @@ body{font-family:Outfit,system-ui,sans-serif;color:var(--ink);-webkit-font-smoot
 #lpMom .mwc i{display:flex;align-items:center;justify-content:center;gap:1px;font:800 20px/1 Sora,sans-serif;font-style:normal;min-width:0;overflow:hidden;transition:flex-basis 1.1s cubic-bezier(.4,0,.2,1)}
 #lpMom .mwc i small{font-size:11px;opacity:.6}
 #lpMom .mwc i.w{background:#f2efe8;color:#0a1626}#lpMom .mwc i.d{background:#8a97a8;color:#0a1626}#lpMom .mwc i.l{background:#0d0f12;color:#e9eef5}
+/* review fixes */
+#prog{display:none}
+.tile .tb .lv{display:none}
+#lpMom .mfig{display:none!important}
+#lpMom .zone.mid{background:rgba(7,22,40,.92);padding:4px 8px;border-radius:5px}
+.h2hnums small{display:block;margin-top:12px;font:700 14px/1 Outfit,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#8ea3bb}
+.pip.W{background:rgba(79,209,150,.18);color:#6ee7b7;box-shadow:inset 0 0 0 1px rgba(110,231,183,.4)}
+.pip.D{background:rgba(138,160,184,.18);color:#c3d1e0;box-shadow:none}
+.pip.L{background:rgba(255,90,95,.18);color:#ff8a8e;box-shadow:inset 0 0 0 1px rgba(255,90,95,.4)}
+.srow{overflow:hidden}
+.srow.climb{box-shadow:none}
+.srow.climb::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:4px;border-radius:0 4px 4px 0;background:var(--gold)}
 </style>
 </head>
 <body>
@@ -368,12 +380,12 @@ body{font-family:Outfit,system-ui,sans-serif;color:var(--ink);-webkit-font-smoot
     <div class="rot" id="lp">
       <div class="view" id="lpCams"><div class="cam" id="camB" style="top:0"></div><div class="cam" id="camW" style="top:434px"></div></div>
       <div class="view" id="lpSpot"><div class="cam" id="spCam"></div>
-        <div class="panel spcard"><div class="stats"><div class="stat"><b id="spRt">0</b><small>RATING</small></div><div class="stat"><b id="spPf" style="color:var(--gold2)">0</b><small>PERF</small></div></div>
+        <div class="panel spcard"><div class="stats"><div class="stat"><b id="spRt">0</b><small>RATING</small></div><div class="stat"><b id="spPf" style="color:var(--gold2)">0</b><small>THIS EVENT</small></div></div>
           <div class="form" id="spForm"></div><svg id="spSpark" viewBox="0 0 328 120" style="width:328px;height:120px"></svg></div></div>
       <div class="view" id="lpMom"><div class="panel">
-          <div class="mhdr"><span class="who"><span class="sq w"></span>CARLSEN</span><span style="margin-left:auto"></span><span class="who">NAKAMURA<span class="sq b"></span></span></div>
+          <div class="mhdr"><span class="who"><span class="sq w"></span>White</span><span style="margin-left:auto"></span><span class="who">Black<span class="sq b"></span></span></div>
           <div class="chartwrap"><svg id="mini" viewBox="0 0 332 300" style="width:332px;height:300px;overflow:visible"></svg>
-            <span class="zone up">Carlsen better</span><span class="zone mid">Equal</span><span class="zone dn">Nakamura better</span></div>
+            <span class="zone up">White better</span><span class="zone mid">Equal</span><span class="zone dn">Black better</span></div>
           <div class="verdict" id="mverd"></div>
           <div class="mfig" id="mfig" style="display:flex;justify-content:space-between;align-items:flex-start;padding:0 4px"></div>
           <div class="mvl" id="mvl"></div></div></div>
@@ -413,7 +425,7 @@ body{font-family:Outfit,system-ui,sans-serif;color:var(--ink);-webkit-font-smoot
     <div class="abs form formL" id="formL"></div>
     <div class="abs form formR" id="formR"></div>
     <div class="abs panel h2h">
-      <div class="h2hnums"><div id="h1">14</div><div id="h2">30</div><div id="h3">3</div></div>
+      <div class="h2hnums"><div><span id="h1">14</span><small>Carlsen wins</small></div><div><span id="h2">30</span><small>Draws</small></div><div><span id="h3">3</span><small>Nakamura wins</small></div></div>
       <div class="wcb" style="height:26px;margin-top:26px" id="h2hbar"><i class="w"></i><i class="d"></i><i class="l"></i></div>
     </div>
   </section>
@@ -426,7 +438,7 @@ body{font-family:Outfit,system-ui,sans-serif;color:var(--ink);-webkit-font-smoot
     <div class="abs panel lt">
       <div><div class="nm" id="fsName">CARLSEN</div><div style="display:flex;gap:14px;align-items:center;margin-top:18px"><span class="sq w" id="fsSq"></span><span class="fed" id="fsFed">NOR</span></div></div>
       <div class="stat"><b id="fsRt">2838</b><small>RATING</small></div>
-      <div class="stat"><b id="fsPf" style="color:var(--gold2)">2911</b><small>PERF</small></div>
+      <div class="stat"><b id="fsPf" style="color:var(--gold2)">2911</b><small>THIS EVENT</small></div>
       <div class="form" id="fsForm"></div>
       <svg class="spark" id="fsSpark" viewBox="0 0 470 170"></svg>
     </div>
@@ -695,21 +707,21 @@ function showMini(){const svg=$('#mini');svg.innerHTML=chartSVG('mi',FP,332,300,
   const seg=(c,p)=>`<i class="${c}" style="flex-basis:${p}%">${p>=12?p+'<small>%</small>':''}</i>`;
   $('#mfig').innerHTML=`<div class="mwc">${seg('w',v[0])}${seg('d',v[1])}${seg('l',v[2])}</div>`;
   const vd=$('#mverd');const gap=v[0]-v[2];
-  if(featDone){vd.textContent='Carlsen won';vd.className='verdict w';}
-  else if(gap>=40){vd.textContent='Carlsen is winning';vd.className='verdict w';}
-  else if(gap>=15){vd.textContent='Carlsen is better';vd.className='verdict w';}
-  else if(gap<=-40){vd.textContent='Nakamura is winning';vd.className='verdict b';}
-  else if(gap<=-15){vd.textContent='Nakamura is better';vd.className='verdict b';}
+  if(featDone){vd.textContent='White won';vd.className='verdict w';}
+  else if(gap>=40){vd.textContent='White is winning';vd.className='verdict w';}
+  else if(gap>=15){vd.textContent='White is better';vd.className='verdict w';}
+  else if(gap<=-40){vd.textContent='Black is winning';vd.className='verdict b';}
+  else if(gap<=-15){vd.textContent='Black is better';vd.className='verdict b';}
   else{vd.textContent='Equal game';vd.className='verdict eq';}
   const rows=[];for(let i=Math.max(1,FP-2);i<=FP;i++){
     const white=i%2===1,a=wc(EV[i-1]),b=wc(EV[i]);
     const drop=white?a[0]-b[0]:a[2]-b[2];const [qc,ql]=quality(drop);
-    rows.push(`<div class="mv"><span class="${white?'dotw':'dotb'}" style="width:12px;height:12px"></span><div><div class="say">${sayMove(SAN[i])}</div><div class="san">${white?'Carlsen':'Nakamura'} · ${SAN[i]}</div></div><span class="q ${qc}">${ql}</span></div>`);}
+    rows.push(`<div class="mv"><span class="${white?'dotw':'dotb'}" style="width:12px;height:12px"></span><div><div class="say">${sayMove(SAN[i])}</div><div class="san">${SAN[i]}</div></div><span class="q ${qc}">${ql}</span></div>`);}
   $('#mvl').innerHTML=rows.join('');}
 
 /* ---------- fans vs engine ---------- */
 function fansFor(i){const e=wc(EV[i]);const W=Math.round(41+(e[0]-41)*.3),L=Math.round(38+(e[2]-38)*.3);return [W,100-W-L,L];}
-function playCrowd(fanEl,engEl,band,gv,votesEl,width){const eng=featDone?[100,0,0]:wc(EV[FP]),fans=fansFor(FP);
+function playCrowd(fanEl,engEl,band,gv,votesEl,width){width=fanEl.clientWidth||width;const eng=featDone?[100,0,0]:wc(EV[FP]),fans=fansFor(FP);
   setWCv(fanEl,[0,0,0]);setWCv(engEl,[0,0,0]);band.style.opacity=0;gv.style.opacity=0;votesEl.textContent='0';
   const rfF=fanEl.parentNode.querySelector('.rf'),rfE=engEl.parentNode.querySelector('.rf');if(rfF)rfF.innerHTML='';if(rfE)rfE.innerHTML=figH('w',eng[0],eng[0]>eng[2]+10);
   setTimeout(()=>setWCv(engEl,eng),300);const target=40000+FP*517;let k=0;
@@ -725,7 +737,7 @@ function rotator(views,onShow){let i=0;const show=(k,first)=>{const v=$(views[k]
   show(0,true);return ()=>{const cur=$(views[i]);anim(cur,[{opacity:1,transform:'none',filter:'blur(0)'},{opacity:0,transform:'translateY(-36px)',filter:'blur(8px)'}],{duration:550,easing:INOUT})
     .then(()=>{cur.classList.remove('on');cur.getAnimations().forEach(a=>a.cancel());});i=(i+1)%views.length;show(i);};}
 const rotL=rotator(['#lpCams','#lpSpot','#lpMom'],[null,showSpot,showMini]);
-const rotR=rotator(['#rpStand','#rpBoards','#rpCrowd'],[null,null,()=>playCrowd($('#cFan'),$('#cEng'),$('#cBand'),$('#cGv'),$('#cVotes'),558)]);
+const rotR=rotator(['#rpStand','#rpCrowd'],[null,()=>playCrowd($('#cFan'),$('#cEng'),$('#cBand'),$('#cGv'),$('#cVotes'),558)]);
 setInterval(()=>{if(onMain)rotL();},15000);
 setTimeout(()=>setInterval(()=>{if(onMain)rotR();},15000),7500);
 
@@ -861,8 +873,8 @@ S.race={el:'#s-race',dur:13500,prep(){
   async run(t){await sleep(400);for(let k=2;k<=RN&&alive(t);k++){raceFrame(k);await sleep(950);}}};
 
 /* ---------- director: home most of the time, a full-screen cut every ~50 s ---------- */
-const SEQ=[{s:'all',out:'zoomout',back:'zoom'},{s:'match',out:'wipe',back:'blur'},{s:'spot',out:'zoom',back:'wipe'},
-  {s:'mtm',out:'push',back:'pushBack'},{s:'crowd',out:'blur',back:'zoom'},{s:'stand',out:'pushUp',back:'wipe'},{s:'race',out:'wipe',back:'blur'}];
+const SEQ=[{s:'all',out:'zoomout',back:'zoom'},{s:'match',out:'wipe',back:'blur'},
+  {s:'mtm',out:'push',back:'pushBack'},{s:'crowd',out:'blur',back:'zoom'},{s:'stand',out:'pushUp',back:'wipe'}];
 const FF={main:[0,22],all:[50,34],match:[110,46],spot:[170,58],mtm:[230,70],crowd:[290,82],stand:[350,87],race:[410,87]};
 const HOLD=Q.has('hold');
 const MAIN_MS=HOLD?1e9:+(Q.get('m')||48000);
@@ -917,7 +929,7 @@ async function director(){
 <div id="tl"></div>
 <script>
 (function(){
-  const SCENES=[['main','Main'],['all','All boards'],['match','Matchup'],['spot','Spotlight'],['mtm','Momentum'],['crowd','Crowd'],['stand','Standings'],['race','Race']];
+  const SCENES=[['main','Main'],['all','All boards'],['match','Matchup'],['mtm','Momentum'],['crowd','Crowd'],['stand','Standings']];
   const q=new URLSearchParams(location.search), tl=document.getElementById('tl');
   tl.innerHTML=SCENES.map(([k,l],i)=>'<button data-i="'+i+'" data-k="'+k+'">'+l+'<i></i></button>').join('')
     +'<span class="sep"></span><button class="pin'+(q.has('hold')?' on':'')+'" title="Stay on this scene">Hold</button>';
@@ -943,7 +955,7 @@ async function director(){
   // hide when the mouse is still
   let t;const wake=()=>{tl.classList.remove('idle');clearTimeout(t);t=setTimeout(()=>tl.classList.add('idle'),2500);};
   addEventListener('mousemove',wake);addEventListener('keydown',e=>{
-    const k=+e.key;if(k>=1&&k<=8)go(k-1,q.has('hold'));wake();});
+    const k=+e.key;if(k>=1&&k<=SCENES.length)go(k-1,q.has('hold'));wake();});
   wake();
 })();
 </script>
