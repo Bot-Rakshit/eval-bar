@@ -320,6 +320,25 @@ body{font-family:Outfit,system-ui,sans-serif;color:var(--ink);-webkit-font-smoot
 #lpMom .q.inacc{background:rgba(245,165,36,.14);color:#f5b544}
 #lpMom .q.mist{background:rgba(245,120,36,.2);color:#ff9a4d}
 #lpMom .q.blun{background:rgba(255,90,95,.22);color:#ff6b70}
+/* win chance as a mini bar beside the name: fuller = better chances; no number to add up */
+.nbar .wp{width:168px;height:14px;padding:0;gap:0;border-radius:8px;background:rgba(255,255,255,.09);color:inherit;
+ box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);overflow:hidden;align-self:center}
+.nbar .wp.w,.nbar .wp.b{background:#5d6f86;color:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.nbar .wp b,.nbar .wp small{display:none}
+.nbar .wp i{position:absolute;left:0;top:0;bottom:0;height:auto;width:0;border-radius:8px;opacity:1;transition:width 1.1s cubic-bezier(.4,0,.2,1)}
+.nbar .wp.w i{background:linear-gradient(90deg,#d9d4c8,#f7f4ec)}
+.nbar .wp.b i{background:#07080a;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.45)}
+.nbar.lead .wp,.nbar.lead .wp.b{box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 0 0 2px #e7c873,0 0 16px rgba(231,200,115,.45)}
+#lpMom .mfig>div{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+#lpMom .mfig>div:last-child{align-items:flex-end}
+#lpMom .mfig .mb{position:relative;width:138px;height:14px;border-radius:8px;overflow:hidden;background:#5d6f86;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+#lpMom .mfig .mb i{position:absolute;top:0;bottom:0;left:0;border-radius:8px;transition:width 1.1s cubic-bezier(.4,0,.2,1)}
+#lpMom .mfig .mb.w i{background:linear-gradient(90deg,#d9d4c8,#f7f4ec)}
+#lpMom .mfig .mb.b i{background:#07080a;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.45)}
+#lpMom .mfig>div:last-child .mb i{left:auto;right:0}
+#lpMom .mfig .lb{margin-top:0}
+.nbar .pill{order:5;margin-left:auto}
+.nbar .wp{order:6;margin-left:18px}
 </style>
 </head>
 <body>
@@ -469,8 +488,8 @@ function setChip(el,p){
   if(!el)return;
   if(p===null||p===undefined){el.classList.add('off');return;}
   el.classList.remove('off');
-  if(!el.querySelector('b')){el.innerHTML='<b></b><small>%</small><i></i>';}
-  el.querySelector('b').textContent=p;el.querySelector('i').style.width=p+'%';
+  if(!el.querySelector('i')){el.innerHTML='<i></i>';}
+  el.querySelector('i').style.width=Math.max(3,p)+'%';
 }
 const figH=(c,p,lead)=>`<span class="fig${lead?' lead':''}"><span class="sq ${c}"></span><span>${p}<small>%</small></span></span>`;
 const setWC=(el,e,mt)=>setWCv(el,wc(e),mt);
@@ -652,7 +671,7 @@ function sayMove(san){
 function quality(drop){return drop>=20?['blun','Blunder']:drop>=10?['mist','Mistake']:drop>=5?['inacc','Inaccuracy']:['good','Good'];}
 function showMini(){const svg=$('#mini');svg.innerHTML=chartSVG('mi',FP,332,300,false);revealChart(svg,332,2400);
   const v=featDone?[100,0,0]:wc(EV[FP]);
-  const chip=(c,p,lbl)=>`<div><span class="wp ${c}">${p}<small>%</small></span><div class="lb">${lbl}</div></div>`;
+  const chip=(c,p,lbl)=>`<div><span class="mb ${c}"><i style="width:${Math.max(3,p)}%"></i></span><div class="lb">${lbl}</div></div>`;
   $('#mfig').innerHTML=chip('w',v[0],'Carlsen wins')+chip('b',v[2],'Nakamura wins');
   const vd=$('#mverd');const gap=v[0]-v[2];
   if(featDone){vd.textContent='Carlsen won';vd.className='verdict w';}
